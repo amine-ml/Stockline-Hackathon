@@ -73,10 +73,26 @@ How to add an entry:
 - Also: fixed my laptop's Git login (was signed in with the wrong GitHub account, now `amine-ml`).
 - Made a French PDF explaining the pipeline and each member's role (not in the repo).
 
+## 2026-11-22 21:51 – First real runs with Gemini: 15/15
+
+- Got a free Gemini API key (AI Studio, personal Google account).
+- Problem 1: default model `gemini-flash-latest` → 404 "model not found". Listed the models my key can use
+  (`models.list()`): gemini-2.5-flash, 3.1-flash-lite, 3.5-flash(-lite), 3.6/3.7/3.8-flash, …
+- Problem 2: `gemini-3.8-flash` → 503 "high demand" (Google's servers overloaded), then 429: the free tier
+  allows only **20 requests per day for this model** (quota is per model, resets ~11 h later).
+- Each failure was hidden by the eval as "intent question" (the fallback), which made diagnosis slow.
+- Switched to **`gemini-3.5-flash-lite`**: **15/15 cases, 100% intent / reference / lines / flags, 1.6 s per case.**
+- Learned: tokens per request depend on our prompt (~2,000 input tokens), not on the model; the limit that
+  matters is requests per day, which differs per model (lite models are more generous).
+- Caveat: the 15 cases were written by us while designing the prompt; need a harder set written by someone
+  else (teammate, real transcripts from C1) for a score we can defend in the pitch.
+
 ### Open
 
 - [x] Commit, push `amine/extraction` and open a PR (PR #8, review by Mohamed Amine).
-- [ ] First run with the real Gemini API: `python -m core.eval.run_eval`, then tune prompt / thresholds.
+- [x] First run with the real Gemini API (15/15 on gemini-3.5-flash-lite).
+- [ ] Decide the default model + fallbacks, and make LLM errors visible in the eval (proposed changes 1–4).
+- [ ] Harder test set written by a teammate who didn't see the prompt; report that score in the pitch.
 - [ ] Safer corrections: LLM returns only the changes, code applies them to the quote (no line can disappear).
 - [ ] Stock check when units differ (cagettes vs kg).
 - [ ] More test cases: "comme d'habitude", order number, photo text from C1.
