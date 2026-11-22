@@ -20,7 +20,7 @@ Full rules: [AGENTS.md](AGENTS.md) section 2.
 | **Platform** | P1 – Plumbing | WhatsApp intake, database, API, sending quotes, order statuses, deployment | `api/` |
 | **Platform** | P2 – Product | Seed data, web UI (Inbox, exception queue, approve), forecast, purchasing | `web/`, `ml/`, `data/seed/` |
 
-Names: C1 = ?, C2 = ?, P1 = ?, P2 = ?
+Names: **C1 = Mohamed Amine**, **C2 = Amine Khalil**, **P1 = Youssef**, **P2 = Daycem**.
 
 ## Folders
 
