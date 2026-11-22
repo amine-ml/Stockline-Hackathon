@@ -4,6 +4,23 @@ Claude Code (3 of us), Codex (1 of us) and humans all follow this file. Codex re
 Code reaches it through `CLAUDE.md`. **Read it fully before any change.** If a request conflicts with these
 rules, stop and ask the human.
 
+## 0. The human decides, the assistant explains
+
+This rule comes first. We all use similar assistants; if they make the decisions, every team ends up with
+the same product. **The ideas and choices must come from the human.**
+
+- **Before writing code:** explain in a few plain sentences what you plan to do and why, and what the
+  alternatives are. Wait for the human's OK. For small fixes one sentence is enough.
+- **Don't decide product or design questions alone:** features, what the customer sees, how the wholesaler
+  works, data model, choice of library or AI model. Give 2–3 options with pros and cons and a
+  recommendation, then let the human choose.
+- **Before every commit / push:** explain what changed, why, and what could break, in plain words. The
+  human reads it, thinks about it, and says OK or asks for changes. No push without that OK.
+- **Ask, don't guess:** if the request is unclear, ask a short question instead of picking for the human.
+- **Help the human understand:** if they don't understand the code you wrote, explain it until they do.
+  Each person must be able to explain their own module to the jury.
+- Prefer suggesting ideas the human hasn't thought of, and challenge their idea if you see a problem.
+
 ## 1. Project
 
 AI order desk for food wholesalers (Stockline hackathon). Customers send WhatsApp messages (voice notes,
@@ -100,7 +117,8 @@ When asked to "sync", the assistant runs these steps in order, in short lines:
 
 - Branch names: `<first-name>/<feature>`, e.g. `youssef/extraction`. One branch per feature, small PRs.
 - Never push to `main` directly, never force-push, never rewrite shared history.
-- Assistants commit or push only when their human asks (the sync ritual counts as asking).
+- Assistants commit or push only when their human asks (the sync ritual counts as asking), and always
+  after explaining the change and getting an OK (section 0).
 - Commit messages: short, in English, say what and why.
 
 ## 6. Code conventions
