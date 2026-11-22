@@ -59,9 +59,23 @@ How to add an entry:
 - Learned: *open quote* = quote sent to the customer and waiting for "oui" / correction / "annule"
   (status `quote_sent`); *intent* = what the customer wants to do (new order, repeat, modify, confirm, reject, question).
 
+## 2026-11-22 20:09 – Pushed, PR #8 open
+
+- Pushed `amine/extraction` (rebased on latest main, which added the submission-repo rule) and opened PR #8,
+  reviewer Mohamed Amine. Not merged.
+
+## 2026-11-22 21:18 – Windows encoding fix
+
+- On my Windows laptop 7 replay tests failed: exactly the cases with accents ("voilà", "entrecôte", "échalotes").
+- Cause: files were read with `read_text()` without `encoding="utf-8"`; Windows defaults to another encoding,
+  so "é" became "Ã©". It also garbled accented catalog names, which would have broken matching with Gemini too.
+- Fix: every file read/write now says `encoding="utf-8"` (5 files). Reproduced and verified: 58 tests pass.
+- Also: fixed my laptop's Git login (was signed in with the wrong GitHub account, now `amine-ml`).
+- Made a French PDF explaining the pipeline and each member's role (not in the repo).
+
 ### Open
 
-- [ ] OK to commit, push `amine/extraction` and open a PR (review by Mohamed Amine).
+- [x] Commit, push `amine/extraction` and open a PR (PR #8, review by Mohamed Amine).
 - [ ] First run with the real Gemini API: `python -m core.eval.run_eval`, then tune prompt / thresholds.
 - [ ] Safer corrections: LLM returns only the changes, code applies them to the quote (no line can disappear).
 - [ ] Stock check when units differ (cagettes vs kg).

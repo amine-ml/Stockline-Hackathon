@@ -50,7 +50,7 @@ def test_every_history_sku_exists(memory):
 
 @pytest.mark.parametrize("path", CASES, ids=[p.stem for p in CASES])
 def test_cases_match_the_contract(path, memory):
-    case = json.loads(path.read_text())
+    case = json.loads(path.read_text(encoding="utf-8"))
     msgs = [InboundMessage(**m) for m in case["messages"]]
     expected = ExtractionResult(**case["expected"])
     skus = {p.sku for p in memory.catalog()}

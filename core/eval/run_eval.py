@@ -110,7 +110,7 @@ def main() -> int:
 
     rows = []
     for p in paths:
-        case = json.loads(p.read_text())
+        case = json.loads(p.read_text(encoding="utf-8"))
         msgs = [InboundMessage(**m) for m in case["messages"]]
         expected = ExtractionResult(**case["expected"])
         t0 = time.time()

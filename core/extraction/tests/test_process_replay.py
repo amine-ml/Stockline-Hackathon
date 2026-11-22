@@ -20,7 +20,7 @@ def offline(monkeypatch):
 
 
 def run(path):
-    case = json.loads(path.read_text())
+    case = json.loads(path.read_text(encoding="utf-8"))
     msgs = [InboundMessage(**m) for m in case["messages"]]
     return ExtractionResult(**case["expected"]), process(msgs, MEM)
 

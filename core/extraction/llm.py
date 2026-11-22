@@ -103,7 +103,7 @@ def _replay(key: str) -> str:
     path = REPLAY / f"{key}.json"
     if not path.exists():
         raise LLMError(f"no recorded answer for these messages (replay key {key}); use a real LLM_PROVIDER")
-    return path.read_text()
+    return path.read_text(encoding="utf-8")
 
 
 def ask(prompt: str, schema: type[BaseModel], replay_id: str | None = None) -> BaseModel:
@@ -115,7 +115,7 @@ def ask(prompt: str, schema: type[BaseModel], replay_id: str | None = None) -> B
     use_cache = os.getenv("LLM_CACHE", "1") != "0"
     cache_file = CACHE / (hashlib.sha256(f"{provider}|{model}|{prompt}".encode()).hexdigest()[:24] + ".json")
     if use_cache and cache_file.exists():
-        return schema.model_validate_json(cache_file.read_text())
+        return schema.model_validate_json(cache_file.read_text(encoding="utf-8"))
 
     call = {"gemini": _gemini, "groq": _groq, "ollama": _ollama}[provider]
     last_error: Exception | None = None
@@ -125,7 +125,7 @@ def ask(prompt: str, schema: type[BaseModel], replay_id: str | None = None) -> B
             result = schema.model_validate_json(text)
             if use_cache:
                 CACHE.mkdir(exist_ok=True)
-                cache_file.write_text(result.model_dump_json(indent=2))
+                cache_file.write_text(result.model_dump_json(indent=2), encoding="utf-8")
             return result
         except LLMError:
             raise

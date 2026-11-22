@@ -22,10 +22,10 @@ def _digits(phone: str) -> str:
 class LocalMemory:
     def __init__(self, folder: Path | str = FIXTURES):
         folder = Path(folder)
-        self._catalog = [Product(**p) for p in json.loads((folder / "catalog.json").read_text())]
-        self._customers = [Customer(**c) for c in json.loads((folder / "customers.json").read_text())]
-        self._history = [PastOrder(**o) for o in json.loads((folder / "history.json").read_text())]
-        self._stock: dict[str, float] = json.loads((folder / "stock.json").read_text())
+        self._catalog = [Product(**p) for p in json.loads((folder / "catalog.json").read_text(encoding="utf-8"))]
+        self._customers = [Customer(**c) for c in json.loads((folder / "customers.json").read_text(encoding="utf-8"))]
+        self._history = [PastOrder(**o) for o in json.loads((folder / "history.json").read_text(encoding="utf-8"))]
+        self._stock: dict[str, float] = json.loads((folder / "stock.json").read_text(encoding="utf-8"))
 
     # ----- Memory interface -----
 
