@@ -26,7 +26,7 @@ folders**. Need a change elsewhere? Tell the owner (team chat or a GitHub issue)
 | **Platform** | P2 – Product | Seed data, web UI (Inbox with order statuses, exception queue, approve), quote layout, forecasting, purchasing, extras | `web/`, `ml/`, `data/seed/` |
 | everyone | – | Shared contract, docs, your own status file | `contracts/` (by PR only), `docs/` |
 
-Fill in names: C1 = ?, C2 = ?, P1 = ?, P2 = ?
+Names: **C1 = Mohamed Amine**, **C2 = Amine Khalil**, **P1 = Youssef**, **P2 = Daycem**.
 
 Priorities:
 
