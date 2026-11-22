@@ -54,8 +54,13 @@ class Product(BaseModel):
     name_fr: str
     name_en: str
     aliases: list[str] = []
-    unit: Unit
+    unit: Unit  # the selling unit: price, stock and forecasts are in this unit
     pack_size: float | None = None
+    # How many selling units one packaging holds, e.g. tomatoes sold per kg: {"cagette": 6, "carton": 10}
+    # (2 cagettes = 12 kg). Empty = no known packaging. Used to price quotes, check stock and compare
+    # quantities when the customer orders in another unit. Prefer this over pack_size, which doesn't say
+    # which packaging it describes.
+    conversions: dict[Unit, float] = {}
     variable_weight: bool = False
     price: float | None = None
     supplier_id: str | None = None
