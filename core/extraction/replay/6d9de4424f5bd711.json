@@ -1,0 +1,32 @@
+{
+  "_case": "16_packaging_stock",
+  "language": "fr",
+  "intent": "new_order",
+  "reference_type": null,
+  "reference_value": null,
+  "orders": [
+    {
+      "outlet": "Bastille",
+      "delivery_date": null,
+      "lines": [
+        {
+          "product_words": "citrons",
+          "sku_hint": "CIT-JAU",
+          "quantity": 2.0,
+          "unit": "cagette",
+          "notes": null,
+          "raw_text": "2 cagettes de citrons"
+        },
+        {
+          "product_words": "tomates grappe",
+          "sku_hint": "TOM-GRA",
+          "quantity": 1.0,
+          "unit": "cagette",
+          "notes": null,
+          "raw_text": "1 cagette de tomates grappe"
+        }
+      ]
+    }
+  ],
+  "clarifications_needed": []
+}

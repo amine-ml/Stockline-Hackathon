@@ -1,0 +1,54 @@
+{
+  "id": "16_packaging_stock",
+  "title": "Order in cagettes: 2 cagettes of lemons = 10 kg, stock is only 8 kg",
+  "messages": [
+    {
+      "id": "m18",
+      "channel": "whatsapp",
+      "sender_phone": "+33622222222",
+      "customer_id": "C002",
+      "received_at": "2026-11-23T09:00:00",
+      "type": "text",
+      "text": "Pour Bastille, 2 cagettes de citrons et 1 cagette de tomates grappe",
+      "media_path": null
+    }
+  ],
+  "expected": {
+    "language": "fr",
+    "transcript": "Pour Bastille, 2 cagettes de citrons et 1 cagette de tomates grappe",
+    "intent": "new_order",
+    "reference": null,
+    "orders": [
+      {
+        "outlet": "Bastille",
+        "delivery_date": null,
+        "lines": [
+          {
+            "raw_text": "2 cagettes de citrons",
+            "sku": "CIT-JAU",
+            "quantity": 2.0,
+            "unit": "cagette",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": [
+              "out_of_stock"
+            ]
+          },
+          {
+            "raw_text": "1 cagette de tomates grappe",
+            "sku": "TOM-GRA",
+            "quantity": 1.0,
+            "unit": "cagette",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          }
+        ]
+      }
+    ],
+    "clarifications_needed": [],
+    "source_message_ids": [
+      "m18"
+    ]
+  }
+}

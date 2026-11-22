@@ -99,6 +99,26 @@ How to add an entry:
 - Invalid / missing key stops immediately (every model would fail the same way).
 - 14 new tests with fake providers (72 tests total), replay still 15/15.
 
+## 2026-11-22 22:31 – PR #8 merged
+
+- Merged PR #8 into main myself, without Mohamed Amine's review (my choice; to announce in the team chat).
+- Checked first that no API key was in the code. Each person keeps their own key; P1 needs one on the demo machine.
+
+## 2026-11-22 23:10 – Unit conversions (contract PR #9 + feature branch)
+
+- Problem: customers order in packagings ("2 cagettes") while stock, history and prices are in the selling unit
+  (kg, piece). The code kept the customer's unit and silently skipped the stock / quantity checks.
+- Decided: **option C**, put conversions in the shared contract (one source of truth for C2 checks, P1 prices,
+  P2 display) rather than in my own file (option B).
+- **PR #9 (contract only)**: `Product.conversions: dict[Unit, float] = {}`, e.g. `{"cagette": 6, "carton": 10}`.
+  Optional, nothing breaks. Waiting for approval from Youssef or Daycem (AGENTS.md section 3).
+- Decided: a unit that can't be converted ("un carton de saumon") is **flagged `ambiguous_unit`**
+  (the wholesaler checks) rather than let through.
+- Branch `amine/unit-conversions` (on top of PR #9): conversions for 22 products in the fixtures, lemons stock
+  8 kg, `to_selling_unit()` (+ universal g -> kg, douzaine -> 12 pieces) used for stock and unusual-quantity
+  checks (past orders converted too), packagings shown to Gemini in the prompt, cases 16–18.
+  89 tests pass, replay 18/18. Prompt changed -> the next real Gemini run uses new requests (no cache).
+
 ### Open
 
 - [x] Commit, push `amine/extraction` and open a PR (PR #8, review by Mohamed Amine).
@@ -106,6 +126,7 @@ How to add an entry:
 - [x] Default model + fallbacks, visible LLM errors in the eval (changes 1–4).
 - [ ] Harder test set written by a teammate who didn't see the prompt; report that score in the pitch.
 - [ ] Safer corrections: LLM returns only the changes, code applies them to the quote (no line can disappear).
-- [ ] Stock check when units differ (cagettes vs kg).
+- [x] Stock / quantity checks when units differ (conversions, PR #9 + branch `amine/unit-conversions`).
+- [ ] Get PR #9 approved by Youssef or Daycem, merge it, then open the feature PR.
 - [ ] More test cases: "comme d'habitude", order number, photo text from C1.
 - [ ] Plug in C1's transcript (`input_confidence`) once it exists.

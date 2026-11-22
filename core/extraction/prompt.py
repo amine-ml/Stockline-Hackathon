@@ -51,7 +51,8 @@ MAX_PRODUCTS = 60  # keep the prompt small for the free tier
 
 def _product_line(p: Product) -> str:
     aliases = f" (aussi: {', '.join(p.aliases)})" if p.aliases else ""
-    return f"- {p.sku}: {p.name_fr} / {p.name_en}{aliases} – vendu au {p.unit}"
+    packs = f" ; {', '.join(f'{u} = {q:g} {p.unit}' for u, q in p.conversions.items())}" if p.conversions else ""
+    return f"- {p.sku}: {p.name_fr} / {p.name_en}{aliases} – vendu au {p.unit}{packs}"
 
 
 def relevant_products(catalog: list[Product], text: str, usual_skus: set[str]) -> list[Product]:
@@ -125,7 +126,8 @@ def build_prompt(
         "ou null si tu n'es pas sûr ou si le produit n'est pas au catalogue. N'invente jamais de code.",
         "- quantity en nombre (\"deux kilos et demi\" = 2.5). unit parmi kg, g, piece, colis, cagette, carton, "
         "botte, douzaine, litre ; \"kilos\" = kg, \"bunch\"/\"bottes\" = botte, \"boxes\" = carton, "
-        "\"crates\" = cagette. Si le client ne dit pas d'unité, unit = null (ne devine pas).",
+        "\"crates\" = cagette. Garde l'unité dite par le client (\"2 cagettes\" = quantity 2, unit cagette : "
+        "ne convertis pas en kg). Si le client ne dit pas d'unité, unit = null (ne devine pas).",
         "- delivery_date : seulement si le client donne un jour (\"jeudi\", \"demain\") ; sinon null.",
         "- clarifications_needed : questions courtes à poser au client, dans sa langue, si quelque chose est "
         "ambigu (unité manquante, produit inconnu). Sinon [].",

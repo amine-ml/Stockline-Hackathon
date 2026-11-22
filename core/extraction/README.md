@@ -9,14 +9,16 @@ messages + Memory
    ├─ prompt.py   builds the prompt: customer, last 4 orders, open quote, catalog, messages, rules
    ├─ llm.py      asks the LLM (Gemini by default) for intent, reference and lines (+ a suggested sku)
    ├─ matcher.py  checks each suggested sku against the words said (rapidfuzz + customer's usual products)
-   ├─ flags.py    confidence + flags: unknown_product, ambiguous_unit, out_of_stock, quantity_anomaly (>3× usual), low_confidence
+   ├─ flags.py    converts to the selling unit (Product.conversions), then confidence + flags: unknown_product,
+   │              ambiguous_unit (no unit or unknown packaging), out_of_stock, quantity_anomaly (>3× usual), low_confidence
    └─ process.py  ties it together; confirm/reject of a quote, "same as last week", several outlets
    ▼
 ExtractionResult (validated by the contract's pydantic models)
 ```
 
 Design choices (decided by Amine K.): the LLM suggests and the code checks the product code; Gemini Flash
-by default; anomaly above 3× the customer's usual quantity; rapidfuzz for fuzzy matching.
+by default; anomaly above 3× the customer's usual quantity; rapidfuzz for fuzzy matching; packagings
+converted with `Product.conversions` (contract), and a packaging that can't be converted is flagged.
 
 | File | What |
 | --- | --- |
@@ -24,7 +26,7 @@ by default; anomaly above 3× the customer's usual quantity; rapidfuzz for fuzzy
 | `prompt.py` | Prompt (in French) and `LlmAnswer`, the JSON shape the LLM must return |
 | `llm.py` | Gemini / Groq / Ollama / replay, fallback models, error classification, disk cache in `.cache/` (git-ignored) |
 | `matcher.py` | Words → sku. `normalise()`, `Matcher.match(words, hint, usual_skus)` |
-| `flags.py` | `finish_line()`: unit when obvious, confidence, flags |
+| `flags.py` | `to_selling_unit()` ("2 cagettes" → 12 kg), `usual_quantity()`, `finish_line()`: unit when obvious, confidence, flags |
 | `local_memory.py` | `LocalMemory`: the `Memory` interface on `data/fixtures/*.json` |
 | `replay/` | Recorded LLM answers for the 15 test cases (offline tests and demo fallback) |
 | `tests/` | Tests, no network needed |
@@ -72,7 +74,7 @@ one order. For a reply to a quote, `memory.open_quotes()` must return the quote.
 
 ## Known limits / next
 
-- Real Gemini run (22 Nov): 15/15 on `gemini-3.5-flash-lite`, 1.6 s per case. Our own test cases: need a harder set.
+- Real Gemini run (22 Nov): 15/15 (before cases 16–18 were added) on `gemini-3.5-flash-lite`, 1.6 s per case. Our own test cases: need a harder set.
 - Replay only knows the 15 test messages; anything else falls back to "check by hand".
 - Next: more cases (photos as text from C1, "comme d'habitude", order number), a cheaper prompt for big
   catalogs (`relevant_products`), wire C1's `Transcript` once it exists.

@@ -1,0 +1,24 @@
+{
+  "_case": "17_packaging_anomaly",
+  "language": "fr",
+  "intent": "new_order",
+  "reference_type": null,
+  "reference_value": null,
+  "orders": [
+    {
+      "outlet": null,
+      "delivery_date": "2026-11-26",
+      "lines": [
+        {
+          "product_words": "tomates grappe",
+          "sku_hint": "TOM-GRA",
+          "quantity": 2.0,
+          "unit": "carton",
+          "notes": null,
+          "raw_text": "2 cartons de tomates grappe"
+        }
+      ]
+    }
+  ],
+  "clarifications_needed": []
+}
