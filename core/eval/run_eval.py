@@ -4,6 +4,10 @@
     LLM_PROVIDER=replay python -m core.eval.run_eval   # offline, recorded answers
     python -m core.eval.run_eval --case 06       # only cases whose id contains "06"
     python -m core.eval.run_eval --show          # print the full result of each case
+    python -m core.eval.run_eval --keep-going    # don't stop when the LLM can't be reached
+
+If no model can answer a case (quota, overloaded, wrong name, bad key), the script prints the real error and
+stops, instead of scoring the "check by hand" fallback on every case and using up the quota.
 
 What is compared (not raw_text, confidence, transcript or the wording of questions):
 - intent, and reference type + value
@@ -16,7 +20,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 import time
 from pathlib import Path
@@ -25,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from contracts.models import ExtractionResult, InboundMessage  # noqa: E402
+from core.extraction import llm  # noqa: E402
 from core.extraction.local_memory import FIXTURES, LocalMemory  # noqa: E402
 from core.extraction.process import process  # noqa: E402
 
@@ -99,14 +103,19 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--case", help="only run cases whose id contains this text")
     ap.add_argument("--show", action="store_true", help="print each full result")
+    ap.add_argument("--keep-going", action="store_true", help="don't stop when the LLM can't be reached")
     args = ap.parse_args()
 
     memory = LocalMemory()
     paths = sorted((FIXTURES / "cases").glob("*.json"))
     if args.case:
         paths = [p for p in paths if args.case in p.stem]
-    provider = os.getenv("LLM_PROVIDER", "gemini")
-    print(f"Provider: {provider}  model: {os.getenv('LLM_MODEL') or 'default'}  cases: {len(paths)}\n")
+    try:
+        provider, models = llm.settings()
+    except llm.LLMError as e:
+        print(f"Configuration error: {e}")
+        return 2
+    print(f"Provider: {provider}  models (in fallback order): {', '.join(models)}  cases: {len(paths)}\n")
 
     rows = []
     for p in paths:
@@ -118,12 +127,25 @@ def main() -> int:
         dt = time.time() - t0
         s = score(expected, got)
         rows.append((case["id"], s, dt))
+        call = dict(llm.LAST_CALL)
+        if call.get("error"):
+            print(f"XX {case['id']:<24} LLM FAILED  {dt:5.1f}s  {call['error']}")
+            if not args.keep_going:
+                print("\nStopped: the LLM could not answer, so the scores would be meaningless.")
+                print("Fix the problem above (or set LLM_MODEL / LLM_PROVIDER), then run again.")
+                print("Use --keep-going to score the remaining cases anyway.")
+                return 3
+            continue
         mark = "OK " if s["perfect"] else "!! "
-        print(f"{mark}{case['id']:<24} lines {s['line_acc']:>4.0%}  {dt:5.1f}s  {'; '.join(s['problems'])[:110]}")
+        used = "cache:" + call["model"] if call.get("cached") else (call.get("model") or "")
+        print(f"{mark}{case['id']:<24} lines {s['line_acc']:>4.0%}  {dt:5.1f}s  {used:<24} {'; '.join(s['problems'])[:90]}")
         if args.show:
             print(got.model_dump_json(indent=2, exclude_none=True))
 
     n = len(rows)
+    if n == 0:
+        print("\nNo case could be scored.")
+        return 3
     total_lines = sum(r[1]["lines_expected"] for r in rows)
     print("\n--- Summary ---")
     print(f"Perfect cases     : {sum(r[1]['perfect'] for r in rows)}/{n}")

@@ -22,12 +22,12 @@ by default; anomaly above 3× the customer's usual quantity; rapidfuzz for fuzzy
 | --- | --- |
 | `process.py` | Entry point `process()`. Never crashes: if the LLM fails, returns a `question` result with a note for the wholesaler |
 | `prompt.py` | Prompt (in French) and `LlmAnswer`, the JSON shape the LLM must return |
-| `llm.py` | Gemini / Groq / Ollama / replay, retry once, disk cache in `.cache/` (git-ignored) |
+| `llm.py` | Gemini / Groq / Ollama / replay, fallback models, error classification, disk cache in `.cache/` (git-ignored) |
 | `matcher.py` | Words → sku. `normalise()`, `Matcher.match(words, hint, usual_skus)` |
 | `flags.py` | `finish_line()`: unit when obvious, confidence, flags |
 | `local_memory.py` | `LocalMemory`: the `Memory` interface on `data/fixtures/*.json` |
 | `replay/` | Recorded LLM answers for the 15 test cases (offline tests and demo fallback) |
-| `tests/` | 58 tests, no network needed |
+| `tests/` | Tests, no network needed |
 
 ## Run
 
@@ -45,8 +45,19 @@ python -m core.eval.run_eval --case 06 --show          # one case, full output
 LLM_PROVIDER=replay python -m core.eval.run_eval       # offline, recorded answers
 ```
 
-`.env` settings: `LLM_PROVIDER=gemini|groq|ollama|replay`, `LLM_MODEL` (optional, default
-`gemini-flash-latest`; check the exact model names in your AI Studio console), `LLM_CACHE=0` to skip the cache.
+Settings (environment variables):
+
+- `LLM_PROVIDER=gemini|groq|ollama|replay` (default `gemini`).
+- `LLM_MODEL`: one model or a **fallback list**, tried in order. Default for Gemini:
+  `gemini-3.5-flash-lite,gemini-3.7-flash,gemini-3.8-flash`. If a model is overloaded (503), out of free quota
+  (429) or unknown (404), the next one answers. Free quotas are per model (e.g. 20 requests/day for
+  `gemini-3.8-flash`), so the list also gives more requests per day. List the models your key can use:
+  `python -c "import os; from google import genai; c=genai.Client(api_key=os.environ['GEMINI_API_KEY']); [print(m.name) for m in c.models.list() if 'flash' in m.name]"`
+- `LLM_CACHE=0` to skip the cache.
+
+Retries are limited so quota use is predictable (at most 2 requests per model per message, no hidden retries
+in Google's library). If no model can answer, `process()` still returns the "check by hand" result, and
+`run_eval` stops and prints the real error (`--keep-going` to continue anyway).
 
 ## Use from the Platform (P1)
 
@@ -61,7 +72,7 @@ one order. For a reply to a quote, `memory.open_quotes()` must return the quote.
 
 ## Known limits / next
 
-- Not yet run against the real Gemini API (no network in the setup session): first real run will tell.
+- Real Gemini run (22 Nov): 15/15 on `gemini-3.5-flash-lite`, 1.6 s per case. Our own test cases: need a harder set.
 - Replay only knows the 15 test messages; anything else falls back to "check by hand".
 - Next: more cases (photos as text from C1, "comme d'habitude", order number), a cheaper prompt for big
   catalogs (`relevant_products`), wire C1's `Transcript` once it exists.

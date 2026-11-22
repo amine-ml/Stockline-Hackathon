@@ -87,11 +87,23 @@ How to add an entry:
 - Caveat: the 15 cases were written by us while designing the prompt; need a harder set written by someone
   else (teammate, real transcripts from C1) for a score we can defend in the pitch.
 
+## 2026-11-22 22:20 – Fallback models and visible LLM errors
+
+- Decided (after tonight's 404 / 503 / 429 problems):
+  1. no retry on a daily-quota error (429 "per day") or unknown model (404): go to the next model at once;
+  2. `LLM_MODEL` accepts a fallback list; default `gemini-3.5-flash-lite,gemini-3.7-flash,gemini-3.8-flash`
+     (protects the live demo when one model is overloaded or out of quota; quotas are per model);
+  3. `run_eval` prints which model answered each case, and when no model can answer it prints the real error
+     and stops (`--keep-going` to continue);
+  4. Google's library's hidden retries turned off: at most 2 requests per model per message.
+- Invalid / missing key stops immediately (every model would fail the same way).
+- 14 new tests with fake providers (72 tests total), replay still 15/15.
+
 ### Open
 
 - [x] Commit, push `amine/extraction` and open a PR (PR #8, review by Mohamed Amine).
 - [x] First run with the real Gemini API (15/15 on gemini-3.5-flash-lite).
-- [ ] Decide the default model + fallbacks, and make LLM errors visible in the eval (proposed changes 1–4).
+- [x] Default model + fallbacks, visible LLM errors in the eval (changes 1–4).
 - [ ] Harder test set written by a teammate who didn't see the prompt; report that score in the pitch.
 - [ ] Safer corrections: LLM returns only the changes, code applies them to the quote (no line can disappear).
 - [ ] Stock check when units differ (cagettes vs kg).
