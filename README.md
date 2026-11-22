@@ -5,7 +5,7 @@ structured orders, approved in one click, then feed demand forecasting and autom
 
 - Rules for humans and coding assistants: [AGENTS.md](AGENTS.md) (read first)
 - Shared contract between the two pairs: [contracts/models.py](contracts/models.py)
-- Team status: [docs/status/](docs/status/) · Background plan: [docs/PLAN.md](docs/PLAN.md)
+- Team status: [docs/status/](docs/status/)
 
 | Folder | Content | Pair |
 | --- | --- | --- |
