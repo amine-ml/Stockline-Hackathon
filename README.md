@@ -3,7 +3,7 @@
 AI order desk for food wholesalers: WhatsApp voice notes (French/English) become structured orders,
 approved in one click, then feed demand forecasting and automatic supplier purchasing.
 
-- Plan: [docs/PLAN.md](docs/PLAN.md)
+- Plan: [short version](docs/PLAN_SHORT.md) · [full version](docs/PLAN.md)
 - Rules for humans and coding assistants: [AGENTS.md](AGENTS.md)
 
 | Folder | Content |
