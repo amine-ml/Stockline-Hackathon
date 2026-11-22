@@ -121,6 +121,16 @@ When asked to "sync", the assistant runs these steps in order, in short lines:
   after explaining the change and getting an OK (section 0).
 - Commit messages: short, in English, say what and why.
 
+### Two GitHub repos during the hackathon
+
+- **Team repo** (`amine-ml/Stockline-Hackathon`, this one): all daily work, branches and pull requests.
+- **Submission repo** (created by Youssef on Mon 23/11 at 20:00, URL added here once it exists): receives
+  only **validated** versions of `main`, from Mon 19:00 to Tue 18:00.
+- A version is validated when it is merged into `main`, runs, and the team agreed at a sync or a meeting
+  point. Then the same `main` is pushed to **both** repos at the same time, so they never differ.
+- Only Youssef pushes to the submission repo (remote `submit`):
+  `git push origin main && git push submit main`. Nobody works or opens branches there.
+
 ## 6. Code conventions
 
 - Code, identifiers, comments, UI text: **English**. Customer messages and transcripts: French or English.
