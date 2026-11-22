@@ -1,7 +1,8 @@
 # AGENTS.md – rules for every coding assistant and human on this repo
 
-Claude Code, Gemini CLI, Copilot and humans all follow this file. **Read it fully before any change.**
-If a request conflicts with these rules, stop and ask the human.
+Claude Code (3 of us), Codex (1 of us) and humans all follow this file. Codex reads it directly; Claude
+Code reaches it through `CLAUDE.md`. **Read it fully before any change.** If a request conflicts with these
+rules, stop and ask the human.
 
 ## 1. Project
 
@@ -49,18 +50,29 @@ pair, announced in the team chat. Never change it silently, never change it insi
 
 ## 4. Sync ritual (every 1–2 hours)
 
-Everyone does it at roughly the same time, when the team chat says "sync". Claude Code: run `/sync`.
-Gemini CLI: run `/sync`. Others: follow these steps by hand.
+Everyone does it at roughly the same time, when the team chat says "sync".
 
-1. **Freeze:** get your work to a state that runs (stub what's unfinished). Run your tests.
-2. **Status:** update your file `docs/status/<your-name>.md` (done, in progress, blocked, what you need
-   from others, contract changes you want).
-3. **Push:** commit on your branch and push it. Open or update your pull request to `main`.
-4. **Merge:** your pair partner reviews quickly; merge into `main` if it runs. `main` must always run.
-5. **Read the others:** fetch, read what changed on `main` and the other branches since your last sync,
-   and read everyone's `docs/status/*.md`. Update your own branch from `main` (`git merge origin/main`).
-6. **Report:** your assistant tells you in a few lines what the others did, what affects your module,
-   and any conflict or contract change.
+- **Claude Code:** run `/sync`.
+- **Codex:** type `sync` (or "run the sync ritual from AGENTS.md").
+- **By hand:** follow the same steps.
+
+When asked to "sync", the assistant runs these steps in order, in short lines:
+
+1. **Check:** show the current branch and `git status`. If on `main`, stop and ask which branch to use.
+2. **Freeze:** run the tests of the human's module if they exist. If something is broken, ask whether to
+   fix it, stub it, or push anyway.
+3. **Status:** update `docs/status/<first-name>.md` (ask the name if unknown): done since last sync, in
+   progress, blocked, needs from others, contract changes wanted. Under 15 lines.
+4. **Push:** show the changed files and a proposed commit message, **wait for OK**, then commit and push
+   the branch. Warn if files outside the human's own folders (section 2) were touched. Open or update
+   the pull request to `main`; the pair partner reviews and merges it if it runs.
+5. **Read the others:** `git fetch --all`. Read `.git/last-sync` if it exists (hash of `origin/main` at the
+   previous sync), otherwise look at the last 3 hours. Summarise new commits on `origin/main` and the
+   other remote branches, read every `docs/status/*.md`, check whether `contracts/` changed.
+6. **Update:** propose `git merge origin/main` into the branch; do it after OK. Resolve conflicts only in
+   the human's own folders, ask about anything else.
+7. **Report:** at most 10 lines: what each teammate did, what affects this module, contract changes,
+   anything someone is waiting on. Then write the current `origin/main` hash to `.git/last-sync`.
 
 ## 5. Git
 
@@ -79,7 +91,9 @@ Gemini CLI: run `/sync`. Others: follow these steps by hand.
 
 ## 7. Tools and costs
 
-We have no API credits by default. Use free options first; anything paid must be optional behind an env var.
+Coding assistants: 3× Claude Pro (Claude Code) and 1× ChatGPT plan (Codex). These subscriptions do **not**
+pay for the API calls our app makes. We have no API credits by default, so use free options first;
+anything paid must be optional behind an env var.
 
 - Speech-to-text: `faster-whisper` locally (auto language detection FR/EN), or Groq Whisper free tier.
 - LLM: Gemini API free tier (Google AI Studio), Groq free tier, or Ollama locally.
