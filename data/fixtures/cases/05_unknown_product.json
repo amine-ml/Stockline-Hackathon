@@ -1,0 +1,54 @@
+{
+  "id": "05_unknown_product",
+  "title": "Product not in the catalog",
+  "messages": [
+    {
+      "id": "m5",
+      "channel": "whatsapp",
+      "sender_phone": "+33611111111",
+      "customer_id": "C001",
+      "received_at": "2026-11-23T09:00:00",
+      "type": "text",
+      "text": "Ajoute 2 kg de truffes noires et 3 kg de courgettes s'il te plaît",
+      "media_path": null
+    }
+  ],
+  "expected": {
+    "language": "fr",
+    "transcript": "Ajoute 2 kg de truffes noires et 3 kg de courgettes s'il te plaît",
+    "intent": "new_order",
+    "reference": null,
+    "orders": [
+      {
+        "outlet": null,
+        "delivery_date": null,
+        "lines": [
+          {
+            "raw_text": "2 kg de truffes noires",
+            "sku": null,
+            "quantity": 2.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": [
+              "unknown_product"
+            ]
+          },
+          {
+            "raw_text": "3 kg de courgettes",
+            "sku": "COU-VER",
+            "quantity": 3.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          }
+        ]
+      }
+    ],
+    "clarifications_needed": [],
+    "source_message_ids": [
+      "m5"
+    ]
+  }
+}

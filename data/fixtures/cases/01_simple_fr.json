@@ -1,0 +1,61 @@
+{
+  "id": "01_simple_fr",
+  "title": "Simple French order with a delivery day",
+  "messages": [
+    {
+      "id": "m1",
+      "channel": "whatsapp",
+      "sender_phone": "+33611111111",
+      "customer_id": "C001",
+      "received_at": "2026-11-23T09:00:00",
+      "type": "text",
+      "text": "Bonjour, pour jeudi il me faudrait 5 kg de saumon, 3 kg de tomates grappe et 2 bottes de persil. Merci",
+      "media_path": null
+    }
+  ],
+  "expected": {
+    "language": "fr",
+    "transcript": "Bonjour, pour jeudi il me faudrait 5 kg de saumon, 3 kg de tomates grappe et 2 bottes de persil. Merci",
+    "intent": "new_order",
+    "reference": null,
+    "orders": [
+      {
+        "outlet": null,
+        "delivery_date": "2026-11-26",
+        "lines": [
+          {
+            "raw_text": "5 kg de saumon",
+            "sku": "SAU-FIL",
+            "quantity": 5.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          },
+          {
+            "raw_text": "3 kg de tomates grappe",
+            "sku": "TOM-GRA",
+            "quantity": 3.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          },
+          {
+            "raw_text": "2 bottes de persil",
+            "sku": "PER-PLA",
+            "quantity": 2.0,
+            "unit": "botte",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          }
+        ]
+      }
+    ],
+    "clarifications_needed": [],
+    "source_message_ids": [
+      "m1"
+    ]
+  }
+}

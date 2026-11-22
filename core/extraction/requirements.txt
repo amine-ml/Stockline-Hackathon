@@ -1,0 +1,5 @@
+pydantic>=2
+rapidfuzz>=3
+google-genai>=1.0   # LLM_PROVIDER=gemini (default)
+groq>=0.9           # only for LLM_PROVIDER=groq
+pytest

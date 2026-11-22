@@ -1,0 +1,34 @@
+{
+  "_case": "06_ambiguous_unit",
+  "language": "fr",
+  "intent": "new_order",
+  "reference_type": null,
+  "reference_value": null,
+  "orders": [
+    {
+      "outlet": "Bastille",
+      "delivery_date": null,
+      "lines": [
+        {
+          "product_words": "saumon",
+          "sku_hint": "SAU-FIL",
+          "quantity": 5.0,
+          "unit": null,
+          "notes": null,
+          "raw_text": "5 de saumon"
+        },
+        {
+          "product_words": "moules",
+          "sku_hint": "MOU-BOU",
+          "quantity": 4.0,
+          "unit": "kg",
+          "notes": null,
+          "raw_text": "4 kg de moules"
+        }
+      ]
+    }
+  ],
+  "clarifications_needed": [
+    "Saumon : 5 kg ou 5 pièces ?"
+  ]
+}

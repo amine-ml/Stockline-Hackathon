@@ -1,0 +1,9 @@
+{
+  "_case": "11_quote_reject",
+  "language": "fr",
+  "intent": "reject_quote",
+  "reference_type": "open_quote",
+  "reference_value": "Q-1001",
+  "orders": [],
+  "clarifications_needed": []
+}

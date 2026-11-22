@@ -1,0 +1,40 @@
+{
+  "_case": "01_simple_fr",
+  "language": "fr",
+  "intent": "new_order",
+  "reference_type": null,
+  "reference_value": null,
+  "orders": [
+    {
+      "outlet": null,
+      "delivery_date": "2026-11-26",
+      "lines": [
+        {
+          "product_words": "saumon",
+          "sku_hint": "SAU-FIL",
+          "quantity": 5.0,
+          "unit": "kg",
+          "notes": null,
+          "raw_text": "5 kg de saumon"
+        },
+        {
+          "product_words": "tomates grappe",
+          "sku_hint": "TOM-GRA",
+          "quantity": 3.0,
+          "unit": "kg",
+          "notes": null,
+          "raw_text": "3 kg de tomates grappe"
+        },
+        {
+          "product_words": "persil",
+          "sku_hint": "PER-PLA",
+          "quantity": 2.0,
+          "unit": "botte",
+          "notes": null,
+          "raw_text": "2 bottes de persil"
+        }
+      ]
+    }
+  ],
+  "clarifications_needed": []
+}

@@ -1,0 +1,45 @@
+{
+  "id": "07_quantity_anomaly",
+  "title": "Ten times the usual quantity",
+  "messages": [
+    {
+      "id": "m7",
+      "channel": "whatsapp",
+      "sender_phone": "+33611111111",
+      "customer_id": "C001",
+      "received_at": "2026-11-23T09:00:00",
+      "type": "text",
+      "text": "50 kg de saumon pour demain s'il vous plaît",
+      "media_path": null
+    }
+  ],
+  "expected": {
+    "language": "fr",
+    "transcript": "50 kg de saumon pour demain s'il vous plaît",
+    "intent": "new_order",
+    "reference": null,
+    "orders": [
+      {
+        "outlet": null,
+        "delivery_date": "2026-11-24",
+        "lines": [
+          {
+            "raw_text": "50 kg de saumon",
+            "sku": "SAU-FIL",
+            "quantity": 50.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": [
+              "quantity_anomaly"
+            ]
+          }
+        ]
+      }
+    ],
+    "clarifications_needed": [],
+    "source_message_ids": [
+      "m7"
+    ]
+  }
+}

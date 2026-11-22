@@ -1,0 +1,32 @@
+{
+  "_case": "13_multi_message",
+  "language": "fr",
+  "intent": "new_order",
+  "reference_type": null,
+  "reference_value": null,
+  "orders": [
+    {
+      "outlet": null,
+      "delivery_date": "2026-11-26",
+      "lines": [
+        {
+          "product_words": "poireaux",
+          "sku_hint": "POI-LEG",
+          "quantity": 3.0,
+          "unit": "botte",
+          "notes": null,
+          "raw_text": "3 bottes de poireaux"
+        },
+        {
+          "product_words": "cabillaud",
+          "sku_hint": "CAB-DOS",
+          "quantity": 4.0,
+          "unit": "kg",
+          "notes": null,
+          "raw_text": "4 kg de cabillaud"
+        }
+      ]
+    }
+  ],
+  "clarifications_needed": []
+}

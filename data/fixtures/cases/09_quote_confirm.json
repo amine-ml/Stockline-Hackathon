@@ -1,0 +1,64 @@
+{
+  "id": "09_quote_confirm",
+  "title": "Customer confirms the open quote",
+  "messages": [
+    {
+      "id": "m9",
+      "channel": "whatsapp",
+      "sender_phone": "+33644444444",
+      "customer_id": "C004",
+      "received_at": "2026-11-23T09:00:00",
+      "type": "text",
+      "text": "Oui c'est parfait, merci !",
+      "media_path": null
+    }
+  ],
+  "expected": {
+    "language": "fr",
+    "transcript": "Oui c'est parfait, merci !",
+    "intent": "confirm_quote",
+    "reference": {
+      "type": "open_quote",
+      "value": "Q-1001"
+    },
+    "orders": [
+      {
+        "outlet": null,
+        "delivery_date": "2026-11-24",
+        "lines": [
+          {
+            "raw_text": "10 kg saumon filet",
+            "sku": "SAU-FIL",
+            "quantity": 10.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          },
+          {
+            "raw_text": "5 kg crevettes grises",
+            "sku": "CREV-GRI",
+            "quantity": 5.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          },
+          {
+            "raw_text": "2 kg citrons jaunes",
+            "sku": "CIT-JAU",
+            "quantity": 2.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          }
+        ]
+      }
+    ],
+    "clarifications_needed": [],
+    "source_message_ids": [
+      "m9"
+    ]
+  }
+}

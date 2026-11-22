@@ -1,0 +1,40 @@
+{
+  "_case": "15_new_customer",
+  "language": "fr",
+  "intent": "new_order",
+  "reference_type": null,
+  "reference_value": null,
+  "orders": [
+    {
+      "outlet": null,
+      "delivery_date": null,
+      "lines": [
+        {
+          "product_words": "échalotes",
+          "sku_hint": "ECH-GRI",
+          "quantity": 2.0,
+          "unit": "kg",
+          "notes": null,
+          "raw_text": "2 kg d'échalotes"
+        },
+        {
+          "product_words": "ail",
+          "sku_hint": "AIL-VIO",
+          "quantity": 1.0,
+          "unit": "kg",
+          "notes": null,
+          "raw_text": "1 kg d'ail"
+        },
+        {
+          "product_words": "salades",
+          "sku_hint": null,
+          "quantity": 4.0,
+          "unit": "piece",
+          "notes": null,
+          "raw_text": "4 salades"
+        }
+      ]
+    }
+  ],
+  "clarifications_needed": []
+}

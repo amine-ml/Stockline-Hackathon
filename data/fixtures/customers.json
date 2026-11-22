@@ -1,0 +1,59 @@
+[
+  {
+    "id": "C001",
+    "name": "Le Petit Bistrot",
+    "phone": "+33611111111",
+    "outlets": [],
+    "language": "fr",
+    "delivery_days": [
+      "mon",
+      "thu"
+    ]
+  },
+  {
+    "id": "C002",
+    "name": "Brasserie des Halles",
+    "phone": "+33622222222",
+    "outlets": [
+      "Bastille",
+      "Oberkampf"
+    ],
+    "language": "fr",
+    "delivery_days": [
+      "mon",
+      "wed",
+      "fri"
+    ]
+  },
+  {
+    "id": "C003",
+    "name": "The Green Fork",
+    "phone": "+33633333333",
+    "outlets": [],
+    "language": "en",
+    "delivery_days": [
+      "tue",
+      "fri"
+    ]
+  },
+  {
+    "id": "C004",
+    "name": "Poissonnerie Marie",
+    "phone": "+33644444444",
+    "outlets": [],
+    "language": "fr",
+    "delivery_days": [
+      "tue",
+      "thu",
+      "sat"
+    ]
+  },
+  {
+    "id": "C005",
+    "name": "Chez Nadia",
+    "phone": "+33655555555",
+    "outlets": [],
+    "language": "fr",
+    "delivery_days": []
+  }
+]

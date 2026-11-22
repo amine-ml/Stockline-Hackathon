@@ -1,0 +1,30 @@
+{
+  "id": "11_quote_reject",
+  "title": "Customer cancels the open quote",
+  "messages": [
+    {
+      "id": "m11",
+      "channel": "whatsapp",
+      "sender_phone": "+33644444444",
+      "customer_id": "C004",
+      "received_at": "2026-11-23T09:00:00",
+      "type": "text",
+      "text": "Annule tout, on n'en a plus besoin cette semaine",
+      "media_path": null
+    }
+  ],
+  "expected": {
+    "language": "fr",
+    "transcript": "Annule tout, on n'en a plus besoin cette semaine",
+    "intent": "reject_quote",
+    "reference": {
+      "type": "open_quote",
+      "value": "Q-1001"
+    },
+    "orders": [],
+    "clarifications_needed": [],
+    "source_message_ids": [
+      "m11"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "_case": "04_mixed_fr_en",
+  "language": "mixed",
+  "intent": "new_order",
+  "reference_type": null,
+  "reference_value": null,
+  "orders": [
+    {
+      "outlet": null,
+      "delivery_date": null,
+      "lines": [
+        {
+          "product_words": "salmon",
+          "sku_hint": null,
+          "quantity": 3.0,
+          "unit": "kg",
+          "notes": null,
+          "raw_text": "3 kilos de salmon"
+        },
+        {
+          "product_words": "basil",
+          "sku_hint": "BAS-BAS",
+          "quantity": 2.0,
+          "unit": "botte",
+          "notes": null,
+          "raw_text": "two bunches of basil"
+        }
+      ]
+    }
+  ],
+  "clarifications_needed": []
+}

@@ -1,0 +1,67 @@
+{
+  "id": "14_two_outlets",
+  "title": "One message for two outlets",
+  "messages": [
+    {
+      "id": "m16",
+      "channel": "whatsapp",
+      "sender_phone": "+33622222222",
+      "customer_id": "C002",
+      "received_at": "2026-11-23T09:00:00",
+      "type": "text",
+      "text": "Pour Bastille 5 kg de moules et 2 kg de crevettes grises, et pour Oberkampf 3 kg d'entrecôte",
+      "media_path": null
+    }
+  ],
+  "expected": {
+    "language": "fr",
+    "transcript": "Pour Bastille 5 kg de moules et 2 kg de crevettes grises, et pour Oberkampf 3 kg d'entrecôte",
+    "intent": "new_order",
+    "reference": null,
+    "orders": [
+      {
+        "outlet": "Bastille",
+        "delivery_date": null,
+        "lines": [
+          {
+            "raw_text": "5 kg de moules",
+            "sku": "MOU-BOU",
+            "quantity": 5.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          },
+          {
+            "raw_text": "2 kg de crevettes grises",
+            "sku": "CREV-GRI",
+            "quantity": 2.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          }
+        ]
+      },
+      {
+        "outlet": "Oberkampf",
+        "delivery_date": null,
+        "lines": [
+          {
+            "raw_text": "3 kg d'entrecôte",
+            "sku": "BOE-ENT",
+            "quantity": 3.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          }
+        ]
+      }
+    ],
+    "clarifications_needed": [],
+    "source_message_ids": [
+      "m16"
+    ]
+  }
+}

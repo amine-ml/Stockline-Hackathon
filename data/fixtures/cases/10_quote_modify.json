@@ -1,0 +1,73 @@
+{
+  "id": "10_quote_modify",
+  "title": "Customer corrects the open quote",
+  "messages": [
+    {
+      "id": "m10",
+      "channel": "whatsapp",
+      "sender_phone": "+33644444444",
+      "customer_id": "C004",
+      "received_at": "2026-11-23T09:00:00",
+      "type": "text",
+      "text": "Non, 3 kg de crevettes pas 5, et ajoute 2 kg de citrons verts",
+      "media_path": null
+    }
+  ],
+  "expected": {
+    "language": "fr",
+    "transcript": "Non, 3 kg de crevettes pas 5, et ajoute 2 kg de citrons verts",
+    "intent": "modify_order",
+    "reference": {
+      "type": "open_quote",
+      "value": "Q-1001"
+    },
+    "orders": [
+      {
+        "outlet": null,
+        "delivery_date": "2026-11-24",
+        "lines": [
+          {
+            "raw_text": "10 kg saumon filet",
+            "sku": "SAU-FIL",
+            "quantity": 10.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          },
+          {
+            "raw_text": "3 kg de crevettes",
+            "sku": "CREV-GRI",
+            "quantity": 3.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          },
+          {
+            "raw_text": "2 kg citrons jaunes",
+            "sku": "CIT-JAU",
+            "quantity": 2.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          },
+          {
+            "raw_text": "2 kg de citrons verts",
+            "sku": "CIT-VER",
+            "quantity": 2.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          }
+        ]
+      }
+    ],
+    "clarifications_needed": [],
+    "source_message_ids": [
+      "m10"
+    ]
+  }
+}
