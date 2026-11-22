@@ -39,29 +39,49 @@ Their main competitors (good for the "why we are better" slide and for ideas):
 
 **Action at H0:** ask the organisers for the judging criteria, whether they provide sample voice notes, a catalog or order history, and whether the demo must be live.
 
-## 3. Scope: MVP first, then layers
+## 3. Priorities and scope
 
-Rule: **at every moment, `main` must contain a demo that works.** We add layers; we never break the previous one.
+Rule 1: **finish every official task before building anything the brief did not ask for.** Judges grade against the brief first; a missing official task costs more than any extra earns.
 
-**Layer 0 – walking skeleton (by H6)** Upload an audio file → transcript → LLM extraction → JSON order → shown in the Inbox. Hard-coded catalog. Ugly UI is fine.
+Rule 2: **at every moment, `main` must contain a demo that works.** We add layers; we never break the previous one.
 
-**Layer 1 – real task 1 (by H12)**
+The brief (Stockline, translated) asks for exactly four things: *agents that listen to voice notes and take the orders, demand forecasting, purchasing that happens on its own, and a voice agent that enters the order live while you talk with your customers.*
+
+| Priority | What | Status in the brief |
+| --- | --- | --- |
+| **MUST** | The four official tasks, each working end to end in a basic version | Required |
+| **SHOULD** | Our notes: FR/EN quality, "same as last week" / order reference, grouped orders, multi-message merging | Not required, but they make task 1 credible to judges |
+| **NICE** | Extras from section 7 (clarification loop, anomaly guard, autopilot…) | Not asked for; only once MUST is done and SHOULD is solid |
+
+**Order inside MUST** (by importance and dependency):
+
+1. **Voice notes → orders** (our starting point, the core of Stockline's business)
+2. **Demand forecasting**
+3. **Automatic purchasing** (built on the forecast)
+4. **Live voice agent during a call** (official, but the hardest and most demo-risky, so it comes last and stays minimal: browser mic → streaming transcript → order form fills itself)
+
+**Layer 0 – walking skeleton, MUST task 1 (by H6)** Upload an audio file → transcript → LLM extraction → JSON order → shown in the Inbox. Hard-coded catalog. Ugly UI is fine.
+
+**Layer 1 – task 1 done properly, MUST (by H12)**
 
 - Real WhatsApp intake (Twilio WhatsApp sandbox; it takes 10 minutes. Do **not** try Meta Business verification during the hackathon).
-- French and English, including code-switching within one message.
+- French and English (the brief's users are French wholesalers; English is our second language).
 - Catalog matching with aliases ("tomates grappe", "tomate cerise", "cherry tom"), units (kg, colis, cagette, carton, pièce, botte, douzaine, "un demi") and pack sizes.
 - Confidence per line + review queue + approve / edit / reject.
 - Confirmation message sent back to the customer on WhatsApp.
 
-**Layer 2 – our notes, made concrete**
+**Layer 2 – the other three official tasks, MUST (H12–H20)** Basic but end to end: forecast per product and day; supplier purchase orders drafted from forecast minus stock, with approval; live-call copilot v1 (see section 6). P4 can start forecasting from H2 since it only needs the dataset.
+
+**Checkpoint 2 = all four official tasks demoable. Nothing from SHOULD or NICE is merged into the demo before this.** (Exception: work on SHOULD items can start on a branch by someone whose MUST piece is already done.)
+
+**Layer 3 – our notes, SHOULD (H20–H26)**
 
 - **"Same as last week" / "same as order #1234" / "the usual"**: the LLM calls a `get_order_history(customer, ref)` tool, copies the order, then applies edits ("but double the tomatoes, no lemons").
 - **Grouped order**: one message → several orders. Covers (1) a customer with several outlets ("for the Bastille restaurant… and for Oberkampf…") and (2) one buyer ordering for several businesses. Model it as `Message 1 → N Orders`, each with its own delivery site and date.
 - **Multi-message merging**: customers send three voice notes in a row ("ah, I forgot, add…", "cancel the leeks"). Merge messages from the same customer within an N-minute window into one draft order, and apply the corrections.
+- Code-switching FR/EN within one message, noisy audio.
 
-**Layer 3 – the rest of the platform (H12–H26)** Forecasting, purchasing and the live call copilot (see section 6).
-
-**Layer 4 – wow extras (only if ahead)** See section 7.
+**Layer 4 – extras, NICE (only if ahead, before the H28 freeze)** Pick from section 7.
 
 ## 4. Team split (4 people)
 
@@ -83,9 +103,9 @@ P4 starts with the dataset in the first 3 hours, because everyone else depends o
 | **H0–H2** | Kickoff: read the brief together, agree on the schema (section 8), create the repo and accounts, ask the organisers questions | Shared schema and repo exist; everyone can run the app locally |
 | **H2–H6** | Layer 0 in parallel against mocks; P4 generates data | Audio file → order visible in UI |
 | **H6–H12** | Layer 1: WhatsApp, matching, review queue, FR/EN | **Checkpoint 1:** a teammate sends a real WhatsApp voice note, and it appears correctly in the Inbox |
-| **H12–H20** | Layer 2 (P1+P2), forecast and purchasing (P4), Live call v1 (P1), UI polish (P3) | **Checkpoint 2:** all four tabs show something real |
+| **H12–H20** | Layer 2, the other official tasks: forecast and purchasing (P4, started at H2), live call v1 (P1), UI for all four tabs (P3), P2 hardens task 1 | **Checkpoint 2:** all four official tasks work end to end |
 | **Night** | Sleep in two shifts of ~4h (P1+P3, then P2+P4). Tired teams lose demos | – |
-| **H20–H28** | Hardening: eval set, edge cases, noisy audio, extras from section 7 | Accuracy number we can put on a slide |
+| **H20–H28** | Layer 3 (SHOULD: our notes), eval set, then Layer 4 extras only if ahead | Accuracy number we can put on a slide |
 | **H28** | **Feature freeze.** Only bug fixes from here | – |
 | **H28–H33** | Demo script, deck, record a **backup video** of the full demo | Backup video exists |
 | **H33–H36** | 3+ full rehearsals with a timer, Q&A prep | Pitch fits the time slot with 30 s to spare |
@@ -103,9 +123,9 @@ Keep the stack boring so the AI tools are most productive.
 - **Catalog matching:** first fuzzy match + aliases, then embeddings, then **reranking by this customer's history** (if Le Bistrot always buys "tomate grappe", "tomates" means that). This history prior is where we beat a generic solution.
 - **Forecasting (P4):** start with a strong baseline (same weekday average over the last 4 weeks × trend), then LightGBM or Prophet with weekday, holidays, weather and events as features if time allows. Show a baseline vs. model metric (MAPE). Explanations in plain words: "+30% on Friday because of the weekend; −20% because of the school holidays".
 - **Purchasing:** `to_order = forecast over lead time + safety stock − stock on hand − incoming`, rounded to supplier pack size and minimum order. Group by supplier, draft one PO per supplier, approve → send (email or WhatsApp to supplier). Mind perishability: fish has a 1–2 day shelf life, so over-ordering is waste.
-- **Live call:** the brief says the agent records the order **while you talk with your customer**, so build a **copilot that listens** to the conversation, not a bot that answers. Browser mic → streaming STT → the LLM updates the order form every few seconds, highlighting new lines. Optional v2: a fully autonomous voice agent for night orders (OpenAI Realtime or ElevenLabs Conversational AI) to match Choco.
+- **Live call (MUST, last of the four):** the brief says the agent records the order **while you talk with your customer**, so build a **copilot that listens** to the conversation, not a bot that answers. Browser mic → streaming STT → the LLM updates the order form every few seconds, highlighting new lines. Optional v2 (NICE): a fully autonomous voice agent for night orders (OpenAI Realtime or ElevenLabs Conversational AI) to match Choco.
 
-## 7. Ideas beyond the brief (pick 3–4, do them well)
+## 7. Ideas beyond the brief (NICE: pick 2–3 only after MUST and SHOULD)
 
 Ordered by impact for the effort:
 
