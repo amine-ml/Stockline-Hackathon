@@ -20,6 +20,17 @@ Flag = Literal[
     "out_of_stock",
 ]
 
+# Order lifecycle, see AGENTS.md section 3 "Order lifecycle (quote flow)"
+OrderStatus = Literal[
+    "draft",  # just built by process()
+    "needs_review",  # has a flag: the wholesaler checks it before the quote is sent
+    "quote_sent",  # quote sent to the customer, waiting for their reply
+    "confirmed",  # customer confirmed: the order is placed
+    "rejected",  # customer cancelled (or the wholesaler refused)
+    "no_reply",  # quote unanswered after the set delay
+    "exported",  # sent to an ERP
+]
+
 
 # ---------- Input: what the Platform gives to the Core ----------
 
@@ -70,7 +81,9 @@ class PastOrder(BaseModel):
     id: str
     customer_id: str
     outlet: str | None = None
-    delivery_date: date
+    delivery_date: date | None = None
+    status: OrderStatus = "confirmed"
+    quote_version: int = 1  # increases each time the customer corrects the quote
     lines: list[PastOrderLine]
 
 
@@ -84,6 +97,10 @@ class Memory(Protocol):
     def order_history(self, customer_id: str, limit: int = 20) -> list[PastOrder]: ...
 
     def stock(self, sku: str) -> float | None: ...
+
+    def open_quotes(self, customer_id: str) -> list[PastOrder]:
+        """Quotes in status `quote_sent` for this customer, newest first. Used to understand replies."""
+        ...
 
 
 # ---------- Output: what the Core gives back to the Platform ----------
@@ -106,15 +123,23 @@ class Order(BaseModel):
 
 
 class Reference(BaseModel):
-    type: Literal["last_week", "order_id", "usual"]
-    value: str | None = None
+    type: Literal["last_week", "order_id", "usual", "open_quote"]
+    value: str | None = None  # e.g. the order / quote id
 
 
 class ExtractionResult(BaseModel):
     language: Literal["fr", "en", "mixed"]
     transcript: str  # full text used for extraction, shown in the UI
-    intent: Literal["new_order", "modify_order", "repeat_order", "question"]
-    reference: Reference | None = None
+    intent: Literal[
+        "new_order",
+        "modify_order",  # correction, incl. a correction to an open quote -> new quote version
+        "repeat_order",
+        "confirm_quote",  # "oui", "ok parfait", Confirm button
+        "reject_quote",  # "annule", "laisse tomber"
+        "question",
+    ]
+    reference: Reference | None = None  # for quote replies: type "open_quote", value = quote id
+    # Full updated order(s). For confirm_quote / reject_quote: the open quote unchanged, or [].
     orders: list[Order]  # one message can produce several orders (several outlets)
     clarifications_needed: list[str] = []
     source_message_ids: list[str]

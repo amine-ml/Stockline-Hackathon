@@ -7,8 +7,11 @@ rules, stop and ask the human.
 ## 1. Project
 
 AI order desk for food wholesalers (Stockline hackathon). Customers send WhatsApp messages (voice notes,
-text, photos) in French or English. We turn them into structured orders that a human approves in one click.
-Then: demand forecasting, automatic supplier purchase orders, and optional extras.
+text, photos) in French or English. We turn them into a **quote** sent back to the customer on WhatsApp;
+**the customer confirms or corrects it**, and the order is placed only once confirmed. The wholesaler only
+handles exceptions. Then: demand forecasting, automatic supplier purchase orders, and optional extras.
+
+Pitch line: *the customer validates their own order, the wholesaler only handles the exceptions.*
 
 ## 2. Team and ownership
 
@@ -18,19 +21,20 @@ folders**. Need a change elsewhere? Tell the owner (team chat or a GitHub issue)
 | Pair | Person | Owns | Folders |
 | --- | --- | --- | --- |
 | **Core** | C1 – Understanding | Speech-to-text FR/EN (incl. mixed languages), text cleanup, later photos/handwriting | `core/inputs/` |
-| **Core** | C2 – Order building | LLM extraction, catalog matching, "same as last week", multi-message merge, confidence + flags, eval | `core/extraction/`, `core/eval/`, `data/fixtures/` |
-| **Platform** | P1 – Plumbing | WhatsApp intake, database, API, replies to customers, deployment | `api/` |
-| **Platform** | P2 – Product | Seed data, web UI (Inbox, review, approve), forecasting, purchasing, extras | `web/`, `ml/`, `data/seed/` |
+| **Core** | C2 – Order building | LLM extraction, catalog matching, "same as last week", multi-message merge, confidence + flags, understanding customer replies to a quote (yes / corrections), eval | `core/extraction/`, `core/eval/`, `data/fixtures/` |
+| **Platform** | P1 – Plumbing | WhatsApp intake, database, API, sending quotes and receiving customer replies, order status changes, deployment | `api/` |
+| **Platform** | P2 – Product | Seed data, web UI (Inbox with order statuses, exception queue, approve), quote layout, forecasting, purchasing, extras | `web/`, `ml/`, `data/seed/` |
 | everyone | – | Shared contract, docs, your own status file | `contracts/` (by PR only), `docs/` |
 
 Fill in names: C1 = ?, C2 = ?, P1 = ?, P2 = ?
 
 Priorities:
 
-- **Core:** one voice note → correct order → "the usual / same as last week" → several messages merged →
-  one message for several outlets → photos.
-- **Platform:** DB + API → WhatsApp intake → Inbox with approve → confirmation / clarification reply on
-  WhatsApp → forecast → purchasing → extras (anomaly guard, "you forgot X", ERP export, live call).
+- **Core:** one voice note → correct order → customer replies to a quote ("oui", "non, 3 kg pas 5") →
+  "the usual / same as last week" → several messages merged → one message for several outlets → photos.
+- **Platform:** DB + API → WhatsApp intake → quote sent on WhatsApp + customer reply handled → Inbox with
+  statuses and exception queue → reminders for unanswered quotes → forecast → purchasing → extras
+  (anomaly guard, "you forgot X", ERP export, live call).
 
 ## 3. The interface between the two pairs
 
@@ -47,6 +51,24 @@ process(messages: list[InboundMessage], memory: Memory) -> ExtractionResult
 
 **Contract changes:** only through a pull request touching `contracts/`, approved by one person from each
 pair, announced in the team chat. Never change it silently, never change it inside a feature PR.
+
+### Order lifecycle (quote flow)
+
+1. Customer message arrives → `process()` builds the order → status `draft`.
+2. **Clean order** (every line matched, in stock, no flag) → a quote is sent to the customer on WhatsApp →
+   `quote_sent`. **Any flag** (unknown product, out of stock, unusual quantity, ambiguous unit) →
+   `needs_review`: the wholesaler checks it and approves before the quote is sent.
+3. The customer replies; the Platform passes the reply to `process()` with the open quote in `Memory`:
+   - "oui", "ok", a Confirm button → intent `confirm_quote` → `confirmed`. The order is placed.
+   - A correction ("non, 3 kg pas 5", "ajoute des citrons") → intent `modify_order` → new quote version,
+     back to step 2.
+   - "annule" → intent `reject_quote` → `rejected`.
+   - No answer after a set delay → `no_reply`: remind the customer, or the wholesaler decides.
+4. `confirmed` orders feed preparation, forecasting and purchasing; `exported` once sent to an ERP.
+
+Confirmation is a simple reply or button, no signature. Store the customer's reply and its time as proof.
+WhatsApp allows free-form messages only within 24 h of the customer's last message; later reminders need
+a pre-approved template.
 
 ## 4. Sync ritual (every 1–2 hours)
 
@@ -87,7 +109,9 @@ When asked to "sync", the assistant runs these steps in order, in short lines:
 - Python 3.11+, type hints, pydantic models from `contracts/`, `ruff` formatting.
 - TypeScript strict, `prettier`. Generate API types from the FastAPI OpenAPI schema, don't retype them.
 - Keep things simple and runnable locally. Each module has a short `README.md` with how to run and test it.
-- Every agent action that reaches a customer or a supplier needs a human **approve** step. No silent sends.
+- Nothing reaches a customer or a supplier without an approval. The only automatic send is a quote for a
+  clean order (section 3), and the wholesaler can switch that off. Orders are placed only after the
+  customer confirms; supplier orders only after the wholesaler approves.
 
 ## 7. Tools and costs
 
