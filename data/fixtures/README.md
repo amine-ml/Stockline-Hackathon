@@ -6,11 +6,11 @@ The Platform pair can build against it before the real database exists; P2 can r
 
 | File | Content |
 | --- | --- |
-| `catalog.json` | 35 `Product`s: fish (supplier S-MAREE), meat (S-VIANDE), dairy (S-CREMERIE), fruit and veg (S-PRIMEUR). French + English names, aliases, unit, pack size, price, shelf life |
+| `catalog.json` | 35 `Product`s: fish (supplier S-MAREE), meat (S-VIANDE), dairy (S-CREMERIE), fruit and veg (S-PRIMEUR). French + English names, aliases, selling unit, `conversions` (e.g. tomatoes: cagette = 6 kg, carton = 10 kg; mozzarella: carton = 12 pieces), price, shelf life |
 | `customers.json` | 5 `Customer`s (below) |
 | `history.json` | 21 `PastOrder`s: one confirmed order per customer per week for 4 weeks (26 Oct – 16 Nov), plus open quote `Q-1001` |
-| `stock.json` | Stock per SKU. `THO-ROU` (tuna) and `AVO-HAS` (avocados) are at 0 |
-| `cases/*.json` | 15 test cases: `messages` (list of `InboundMessage`) + `expected` (`ExtractionResult`) |
+| `stock.json` | Stock per SKU, in the selling unit. `THO-ROU` (tuna) and `AVO-HAS` (avocados) are at 0, `CIT-JAU` (lemons) at 8 kg |
+| `cases/*.json` | 18 test cases: `messages` (list of `InboundMessage`) + `expected` (`ExtractionResult`) |
 
 ## Customers
 
