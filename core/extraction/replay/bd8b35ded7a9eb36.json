@@ -1,0 +1,9 @@
+{
+  "_case": "09_quote_confirm",
+  "language": "fr",
+  "intent": "confirm_quote",
+  "reference_type": "open_quote",
+  "reference_value": "Q-1001",
+  "orders": [],
+  "clarifications_needed": []
+}

@@ -1,0 +1,69 @@
+# Work log – Amine Khalil (C2 Order building)
+
+Running log of what was done, decided and why. Newest entries at the bottom.
+Short status for the team lives in `docs/status/amine.md`; this file keeps the full history.
+
+How to add an entry:
+
+```markdown
+## YYYY-MM-DD HH:MM – short title
+- Done: …
+- Decided: … (and why)
+- Open: …
+```
+
+---
+
+## 2026-11-22 16:44 – Hackathon kickoff and plan
+
+- Read the Stockline brief: WhatsApp voice orders → orders, demand forecasting, automatic purchasing, live voice agent.
+- Researched Stockline (YC S25, "AI-native ERP for food wholesalers") and competitors (Choco, Pepper).
+- Wrote a first team plan (claude.ai doc + `docs/PLAN.md`), then a condensed version and MUST / SHOULD / NICE priorities.
+- Decided: GitHub monorepo for code, `AGENTS.md` as the shared rules file for all coding assistants.
+
+## 2026-11-22 17:09 – Repo created
+
+- Pushed the first commit to `amine-ml/Stockline-Hackathon`: plan, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, README, `.env.example`, `.gitignore`.
+
+## 2026-11-22 18:44 – Switched to Youssef's setup
+
+- Youssef proposed new team rules on `youssef/ma-partie`: two pairs (Core / Platform), shared contract `contracts/models.py`, `/sync` ritual, free tools first.
+- Decided: follow Youssef's rules; `AGENTS.md` is the source of truth and wins over `docs/`.
+- PR #1: removed the old plan files. PR #2, #3: merged Youssef's work (Codex instead of Gemini CLI, quote flow).
+- PR #4: README shows the two pairs on the repo front page.
+- Replaced the claude.ai doc content with a copy of `AGENTS.md` (repo stays the reference).
+- Roles (AGENTS.md): C1 Mohamed Amine, **C2 Amine Khalil (me)**, P1 Youssef, P2 Daycem.
+
+## 2026-11-22 19:17 – Started C2 (Order building)
+
+- C1 has not started: I work from fake text messages; C1's transcripts plug in later.
+- Deleted the `core/inputs/` draft written by mistake when I thought I was C1 (never pushed).
+- Decided: invent realistic fixtures in `data/fixtures/` (my folder) for tests and the demo.
+
+## 2026-11-22 19:37 – Design choices for `process()` (AGENTS.md rule 0: my decisions)
+
+- Product matching: **the LLM suggests a product code, the code checks it** (vs code-only or LLM-only).
+  Why: best accuracy, and the LLM can never invent a code.
+- AI model: **Gemini Flash** (free tier), default `LLM_MODEL=gemini-flash-latest`; Groq / Ollama available.
+- Unusual quantity: flag when **> 3× the customer's usual** quantity (median of past orders).
+- Fuzzy matching library: **rapidfuzz**.
+
+## 2026-11-22 19:50 – C2 first version built (branch `amine/extraction`, not pushed yet)
+
+- `data/fixtures/`: 35 products, 5 customers (incl. 2 outlets, English speaker, open quote Q-1001, new customer),
+  4 weeks of history, stock, 15 test cases + README.
+- `core/extraction/`: `process.py`, `prompt.py`, `llm.py` (Gemini/Groq/Ollama/replay + cache), `matcher.py`,
+  `flags.py`, `local_memory.py`, recorded answers in `replay/`, README, requirements.
+- `core/eval/run_eval.py`: scores intent, reference, lines (product + quantity + unit) and flags.
+- Results: 58 offline tests pass; 15/15 cases in replay mode (incl. wrong / missing LLM hints fixed by the matcher).
+- Learned: *open quote* = quote sent to the customer and waiting for "oui" / correction / "annule"
+  (status `quote_sent`); *intent* = what the customer wants to do (new order, repeat, modify, confirm, reject, question).
+
+### Open
+
+- [ ] OK to commit, push `amine/extraction` and open a PR (review by Mohamed Amine).
+- [ ] First run with the real Gemini API: `python -m core.eval.run_eval`, then tune prompt / thresholds.
+- [ ] Safer corrections: LLM returns only the changes, code applies them to the quote (no line can disappear).
+- [ ] Stock check when units differ (cagettes vs kg).
+- [ ] More test cases: "comme d'habitude", order number, photo text from C1.
+- [ ] Plug in C1's transcript (`input_confidence`) once it exists.

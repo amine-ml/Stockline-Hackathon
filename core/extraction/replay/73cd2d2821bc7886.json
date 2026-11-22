@@ -1,0 +1,24 @@
+{
+  "_case": "07_quantity_anomaly",
+  "language": "fr",
+  "intent": "new_order",
+  "reference_type": null,
+  "reference_value": null,
+  "orders": [
+    {
+      "outlet": null,
+      "delivery_date": "2026-11-24",
+      "lines": [
+        {
+          "product_words": "saumon",
+          "sku_hint": "SAU-FIL",
+          "quantity": 50.0,
+          "unit": "kg",
+          "notes": null,
+          "raw_text": "50 kg de saumon"
+        }
+      ]
+    }
+  ],
+  "clarifications_needed": []
+}

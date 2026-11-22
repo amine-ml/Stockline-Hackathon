@@ -1,0 +1,61 @@
+{
+  "id": "15_new_customer",
+  "title": "Customer without history",
+  "messages": [
+    {
+      "id": "m17",
+      "channel": "whatsapp",
+      "sender_phone": "+33655555555",
+      "customer_id": "C005",
+      "received_at": "2026-11-23T09:00:00",
+      "type": "text",
+      "text": "Bonjour, c'est Nadia. Je voudrais 2 kg d'échalotes, 1 kg d'ail et 4 salades",
+      "media_path": null
+    }
+  ],
+  "expected": {
+    "language": "fr",
+    "transcript": "Bonjour, c'est Nadia. Je voudrais 2 kg d'échalotes, 1 kg d'ail et 4 salades",
+    "intent": "new_order",
+    "reference": null,
+    "orders": [
+      {
+        "outlet": null,
+        "delivery_date": null,
+        "lines": [
+          {
+            "raw_text": "2 kg d'échalotes",
+            "sku": "ECH-GRI",
+            "quantity": 2.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          },
+          {
+            "raw_text": "1 kg d'ail",
+            "sku": "AIL-VIO",
+            "quantity": 1.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          },
+          {
+            "raw_text": "4 salades",
+            "sku": "SAL-BAT",
+            "quantity": 4.0,
+            "unit": "piece",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          }
+        ]
+      }
+    ],
+    "clarifications_needed": [],
+    "source_message_ids": [
+      "m17"
+    ]
+  }
+}

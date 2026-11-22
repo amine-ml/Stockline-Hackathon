@@ -1,0 +1,551 @@
+[
+  {
+    "sku": "SAU-FIL",
+    "name_fr": "saumon filet",
+    "name_en": "salmon fillet",
+    "aliases": [
+      "saumon",
+      "filet de saumon",
+      "salmon"
+    ],
+    "unit": "kg",
+    "pack_size": null,
+    "variable_weight": false,
+    "price": 24.5,
+    "supplier_id": "S-MAREE",
+    "shelf_life_days": 3
+  },
+  {
+    "sku": "BAR-ENT",
+    "name_fr": "bar entier",
+    "name_en": "whole sea bass",
+    "aliases": [
+      "bar",
+      "loup",
+      "sea bass",
+      "bar de ligne"
+    ],
+    "unit": "piece",
+    "pack_size": null,
+    "variable_weight": true,
+    "price": 19.0,
+    "supplier_id": "S-MAREE",
+    "shelf_life_days": 2
+  },
+  {
+    "sku": "CAB-DOS",
+    "name_fr": "dos de cabillaud",
+    "name_en": "cod loin",
+    "aliases": [
+      "cabillaud",
+      "cod"
+    ],
+    "unit": "kg",
+    "pack_size": null,
+    "variable_weight": false,
+    "price": 27.0,
+    "supplier_id": "S-MAREE",
+    "shelf_life_days": 2
+  },
+  {
+    "sku": "CREV-GRI",
+    "name_fr": "crevettes grises",
+    "name_en": "brown shrimp",
+    "aliases": [
+      "crevettes",
+      "crevette grise",
+      "shrimp",
+      "prawns"
+    ],
+    "unit": "kg",
+    "pack_size": null,
+    "variable_weight": false,
+    "price": 32.0,
+    "supplier_id": "S-MAREE",
+    "shelf_life_days": 2
+  },
+  {
+    "sku": "MOU-BOU",
+    "name_fr": "moules de bouchot",
+    "name_en": "bouchot mussels",
+    "aliases": [
+      "moules",
+      "mussels"
+    ],
+    "unit": "kg",
+    "pack_size": null,
+    "variable_weight": false,
+    "price": 6.5,
+    "supplier_id": "S-MAREE",
+    "shelf_life_days": 3
+  },
+  {
+    "sku": "THO-ROU",
+    "name_fr": "thon rouge",
+    "name_en": "bluefin tuna",
+    "aliases": [
+      "thon",
+      "tuna"
+    ],
+    "unit": "kg",
+    "pack_size": null,
+    "variable_weight": false,
+    "price": 45.0,
+    "supplier_id": "S-MAREE",
+    "shelf_life_days": 2
+  },
+  {
+    "sku": "BOE-ENT",
+    "name_fr": "entrecôte de boeuf",
+    "name_en": "beef rib-eye",
+    "aliases": [
+      "entrecôte",
+      "entrecote",
+      "rib-eye",
+      "ribeye"
+    ],
+    "unit": "kg",
+    "pack_size": null,
+    "variable_weight": false,
+    "price": 38.0,
+    "supplier_id": "S-VIANDE",
+    "shelf_life_days": 5
+  },
+  {
+    "sku": "POU-FER",
+    "name_fr": "poulet fermier",
+    "name_en": "free-range chicken",
+    "aliases": [
+      "poulet",
+      "chicken"
+    ],
+    "unit": "piece",
+    "pack_size": null,
+    "variable_weight": true,
+    "price": 14.0,
+    "supplier_id": "S-VIANDE",
+    "shelf_life_days": 4
+  },
+  {
+    "sku": "AGN-CAR",
+    "name_fr": "carré d'agneau",
+    "name_en": "rack of lamb",
+    "aliases": [
+      "agneau",
+      "lamb"
+    ],
+    "unit": "kg",
+    "pack_size": null,
+    "variable_weight": false,
+    "price": 42.0,
+    "supplier_id": "S-VIANDE",
+    "shelf_life_days": 5
+  },
+  {
+    "sku": "VEA-ESC",
+    "name_fr": "escalope de veau",
+    "name_en": "veal escalope",
+    "aliases": [
+      "veau",
+      "escalopes",
+      "veal"
+    ],
+    "unit": "kg",
+    "pack_size": null,
+    "variable_weight": false,
+    "price": 36.0,
+    "supplier_id": "S-VIANDE",
+    "shelf_life_days": 4
+  },
+  {
+    "sku": "LAR-FUM",
+    "name_fr": "lardons fumés",
+    "name_en": "smoked bacon lardons",
+    "aliases": [
+      "lardons",
+      "bacon"
+    ],
+    "unit": "kg",
+    "pack_size": null,
+    "variable_weight": false,
+    "price": 11.0,
+    "supplier_id": "S-VIANDE",
+    "shelf_life_days": 10
+  },
+  {
+    "sku": "COM-18",
+    "name_fr": "comté 18 mois",
+    "name_en": "comté 18 months",
+    "aliases": [
+      "comté",
+      "comte",
+      "comté affiné"
+    ],
+    "unit": "kg",
+    "pack_size": null,
+    "variable_weight": false,
+    "price": 26.0,
+    "supplier_id": "S-CREMERIE",
+    "shelf_life_days": 60
+  },
+  {
+    "sku": "BRI-MEA",
+    "name_fr": "brie de meaux",
+    "name_en": "brie de meaux",
+    "aliases": [
+      "brie"
+    ],
+    "unit": "piece",
+    "pack_size": null,
+    "variable_weight": false,
+    "price": 21.0,
+    "supplier_id": "S-CREMERIE",
+    "shelf_life_days": 20
+  },
+  {
+    "sku": "CHE-FRA",
+    "name_fr": "chèvre frais",
+    "name_en": "fresh goat cheese",
+    "aliases": [
+      "chèvre",
+      "chevre",
+      "goat cheese"
+    ],
+    "unit": "piece",
+    "pack_size": null,
+    "variable_weight": false,
+    "price": 3.2,
+    "supplier_id": "S-CREMERIE",
+    "shelf_life_days": 14
+  },
+  {
+    "sku": "MOZ-BUF",
+    "name_fr": "mozzarella di bufala",
+    "name_en": "buffalo mozzarella",
+    "aliases": [
+      "mozzarella",
+      "mozza",
+      "burrata"
+    ],
+    "unit": "piece",
+    "pack_size": null,
+    "variable_weight": false,
+    "price": 2.9,
+    "supplier_id": "S-CREMERIE",
+    "shelf_life_days": 10
+  },
+  {
+    "sku": "BEU-DOU",
+    "name_fr": "beurre doux",
+    "name_en": "unsalted butter",
+    "aliases": [
+      "beurre",
+      "butter"
+    ],
+    "unit": "kg",
+    "pack_size": null,
+    "variable_weight": false,
+    "price": 9.5,
+    "supplier_id": "S-CREMERIE",
+    "shelf_life_days": 30
+  },
+  {
+    "sku": "CRE-EPA",
+    "name_fr": "crème épaisse",
+    "name_en": "thick cream",
+    "aliases": [
+      "crème",
+      "creme",
+      "crème fraîche",
+      "cream"
+    ],
+    "unit": "litre",
+    "pack_size": null,
+    "variable_weight": false,
+    "price": 5.8,
+    "supplier_id": "S-CREMERIE",
+    "shelf_life_days": 15
+  },
+  {
+    "sku": "TOM-GRA",
+    "name_fr": "tomates grappe",
+    "name_en": "vine tomatoes",
+    "aliases": [
+      "tomate grappe",
+      "tomates en grappe",
+      "vine tomato"
+    ],
+    "unit": "kg",
+    "pack_size": 6.0,
+    "variable_weight": false,
+    "price": 3.4,
+    "supplier_id": "S-PRIMEUR",
+    "shelf_life_days": 7
+  },
+  {
+    "sku": "TOM-CER",
+    "name_fr": "tomates cerises",
+    "name_en": "cherry tomatoes",
+    "aliases": [
+      "tomate cerise",
+      "cherry tomato"
+    ],
+    "unit": "kg",
+    "pack_size": 3.0,
+    "variable_weight": false,
+    "price": 6.0,
+    "supplier_id": "S-PRIMEUR",
+    "shelf_life_days": 7
+  },
+  {
+    "sku": "COU-VER",
+    "name_fr": "courgettes",
+    "name_en": "courgettes",
+    "aliases": [
+      "courgette",
+      "zucchini"
+    ],
+    "unit": "kg",
+    "pack_size": 5.0,
+    "variable_weight": false,
+    "price": 2.6,
+    "supplier_id": "S-PRIMEUR",
+    "shelf_life_days": 7
+  },
+  {
+    "sku": "POI-LEG",
+    "name_fr": "poireaux",
+    "name_en": "leeks",
+    "aliases": [
+      "poireau",
+      "leek"
+    ],
+    "unit": "botte",
+    "pack_size": null,
+    "variable_weight": false,
+    "price": 2.2,
+    "supplier_id": "S-PRIMEUR",
+    "shelf_life_days": 10
+  },
+  {
+    "sku": "CAR-SAB",
+    "name_fr": "carottes des sables",
+    "name_en": "sand carrots",
+    "aliases": [
+      "carottes",
+      "carotte",
+      "carrots"
+    ],
+    "unit": "kg",
+    "pack_size": 10.0,
+    "variable_weight": false,
+    "price": 1.6,
+    "supplier_id": "S-PRIMEUR",
+    "shelf_life_days": 20
+  },
+  {
+    "sku": "SAL-BAT",
+    "name_fr": "salade batavia",
+    "name_en": "batavia lettuce",
+    "aliases": [
+      "salade",
+      "batavia",
+      "lettuce"
+    ],
+    "unit": "piece",
+    "pack_size": null,
+    "variable_weight": false,
+    "price": 1.2,
+    "supplier_id": "S-PRIMEUR",
+    "shelf_life_days": 5
+  },
+  {
+    "sku": "OIG-JAU",
+    "name_fr": "oignons jaunes",
+    "name_en": "yellow onions",
+    "aliases": [
+      "oignons",
+      "oignon",
+      "onions"
+    ],
+    "unit": "kg",
+    "pack_size": 10.0,
+    "variable_weight": false,
+    "price": 1.3,
+    "supplier_id": "S-PRIMEUR",
+    "shelf_life_days": 60
+  },
+  {
+    "sku": "ECH-GRI",
+    "name_fr": "échalotes",
+    "name_en": "shallots",
+    "aliases": [
+      "échalote",
+      "echalotes",
+      "shallot"
+    ],
+    "unit": "kg",
+    "pack_size": 5.0,
+    "variable_weight": false,
+    "price": 4.5,
+    "supplier_id": "S-PRIMEUR",
+    "shelf_life_days": 60
+  },
+  {
+    "sku": "AIL-VIO",
+    "name_fr": "ail violet",
+    "name_en": "purple garlic",
+    "aliases": [
+      "ail",
+      "garlic"
+    ],
+    "unit": "kg",
+    "pack_size": null,
+    "variable_weight": false,
+    "price": 9.0,
+    "supplier_id": "S-PRIMEUR",
+    "shelf_life_days": 90
+  },
+  {
+    "sku": "POM-GRE",
+    "name_fr": "pommes de terre grenaille",
+    "name_en": "baby potatoes",
+    "aliases": [
+      "pommes de terre",
+      "patates",
+      "grenaille",
+      "potatoes"
+    ],
+    "unit": "kg",
+    "pack_size": 12.5,
+    "variable_weight": false,
+    "price": 2.1,
+    "supplier_id": "S-PRIMEUR",
+    "shelf_life_days": 30
+  },
+  {
+    "sku": "PER-PLA",
+    "name_fr": "persil plat",
+    "name_en": "flat-leaf parsley",
+    "aliases": [
+      "persil",
+      "parsley"
+    ],
+    "unit": "botte",
+    "pack_size": null,
+    "variable_weight": false,
+    "price": 0.9,
+    "supplier_id": "S-PRIMEUR",
+    "shelf_life_days": 5
+  },
+  {
+    "sku": "BAS-BAS",
+    "name_fr": "basilic",
+    "name_en": "basil",
+    "aliases": [
+      "basilic frais",
+      "fresh basil"
+    ],
+    "unit": "botte",
+    "pack_size": null,
+    "variable_weight": false,
+    "price": 1.4,
+    "supplier_id": "S-PRIMEUR",
+    "shelf_life_days": 4
+  },
+  {
+    "sku": "CHA-PAR",
+    "name_fr": "champignons de Paris",
+    "name_en": "button mushrooms",
+    "aliases": [
+      "champignons",
+      "champignon",
+      "mushrooms"
+    ],
+    "unit": "kg",
+    "pack_size": 2.0,
+    "variable_weight": false,
+    "price": 4.8,
+    "supplier_id": "S-PRIMEUR",
+    "shelf_life_days": 5
+  },
+  {
+    "sku": "CIT-JAU",
+    "name_fr": "citrons jaunes",
+    "name_en": "lemons",
+    "aliases": [
+      "citron",
+      "citrons",
+      "citron jaune",
+      "lemon"
+    ],
+    "unit": "kg",
+    "pack_size": 5.0,
+    "variable_weight": false,
+    "price": 3.2,
+    "supplier_id": "S-PRIMEUR",
+    "shelf_life_days": 21
+  },
+  {
+    "sku": "CIT-VER",
+    "name_fr": "citrons verts",
+    "name_en": "limes",
+    "aliases": [
+      "citron vert",
+      "lime"
+    ],
+    "unit": "kg",
+    "pack_size": 5.0,
+    "variable_weight": false,
+    "price": 4.9,
+    "supplier_id": "S-PRIMEUR",
+    "shelf_life_days": 21
+  },
+  {
+    "sku": "POM-GOL",
+    "name_fr": "pommes golden",
+    "name_en": "golden apples",
+    "aliases": [
+      "pommes",
+      "pomme",
+      "apples"
+    ],
+    "unit": "kg",
+    "pack_size": 12.0,
+    "variable_weight": false,
+    "price": 2.4,
+    "supplier_id": "S-PRIMEUR",
+    "shelf_life_days": 30
+  },
+  {
+    "sku": "ORA-JUS",
+    "name_fr": "oranges à jus",
+    "name_en": "juice oranges",
+    "aliases": [
+      "oranges",
+      "orange"
+    ],
+    "unit": "kg",
+    "pack_size": 15.0,
+    "variable_weight": false,
+    "price": 2.0,
+    "supplier_id": "S-PRIMEUR",
+    "shelf_life_days": 21
+  },
+  {
+    "sku": "AVO-HAS",
+    "name_fr": "avocats hass",
+    "name_en": "hass avocados",
+    "aliases": [
+      "avocat",
+      "avocats",
+      "avocado"
+    ],
+    "unit": "piece",
+    "pack_size": null,
+    "variable_weight": false,
+    "price": 1.1,
+    "supplier_id": "S-PRIMEUR",
+    "shelf_life_days": 7
+  }
+]

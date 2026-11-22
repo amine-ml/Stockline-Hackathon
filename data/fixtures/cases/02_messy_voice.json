@@ -1,0 +1,52 @@
+{
+  "id": "02_messy_voice",
+  "title": "Voice-note style text with fillers and a self-correction",
+  "messages": [
+    {
+      "id": "m2",
+      "channel": "whatsapp",
+      "sender_phone": "+33611111111",
+      "customer_id": "C001",
+      "received_at": "2026-11-23T09:00:00",
+      "type": "text",
+      "text": "euh bonjour c'est le Petit Bistrot, alors il me faudrait deux kilos et demi de saumon, non attends, trois kilos, et puis une botte de persil voilà merci",
+      "media_path": null
+    }
+  ],
+  "expected": {
+    "language": "fr",
+    "transcript": "euh bonjour c'est le Petit Bistrot, alors il me faudrait deux kilos et demi de saumon, non attends, trois kilos, et puis une botte de persil voilà merci",
+    "intent": "new_order",
+    "reference": null,
+    "orders": [
+      {
+        "outlet": null,
+        "delivery_date": null,
+        "lines": [
+          {
+            "raw_text": "trois kilos de saumon",
+            "sku": "SAU-FIL",
+            "quantity": 3.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          },
+          {
+            "raw_text": "une botte de persil",
+            "sku": "PER-PLA",
+            "quantity": 1.0,
+            "unit": "botte",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          }
+        ]
+      }
+    ],
+    "clarifications_needed": [],
+    "source_message_ids": [
+      "m2"
+    ]
+  }
+}

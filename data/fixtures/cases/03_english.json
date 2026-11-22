@@ -1,0 +1,61 @@
+{
+  "id": "03_english",
+  "title": "English order",
+  "messages": [
+    {
+      "id": "m3",
+      "channel": "whatsapp",
+      "sender_phone": "+33633333333",
+      "customer_id": "C003",
+      "received_at": "2026-11-23T09:00:00",
+      "type": "text",
+      "text": "Hi, could we get 4 kg of vine tomatoes, 2 kg of lemons and 6 buffalo mozzarellas for Friday please",
+      "media_path": null
+    }
+  ],
+  "expected": {
+    "language": "en",
+    "transcript": "Hi, could we get 4 kg of vine tomatoes, 2 kg of lemons and 6 buffalo mozzarellas for Friday please",
+    "intent": "new_order",
+    "reference": null,
+    "orders": [
+      {
+        "outlet": null,
+        "delivery_date": "2026-11-27",
+        "lines": [
+          {
+            "raw_text": "4 kg of vine tomatoes",
+            "sku": "TOM-GRA",
+            "quantity": 4.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          },
+          {
+            "raw_text": "2 kg of lemons",
+            "sku": "CIT-JAU",
+            "quantity": 2.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          },
+          {
+            "raw_text": "6 buffalo mozzarellas",
+            "sku": "MOZ-BUF",
+            "quantity": 6.0,
+            "unit": "piece",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          }
+        ]
+      }
+    ],
+    "clarifications_needed": [],
+    "source_message_ids": [
+      "m3"
+    ]
+  }
+}
