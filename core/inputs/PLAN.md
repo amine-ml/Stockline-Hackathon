@@ -47,6 +47,7 @@ from pydantic import BaseModel, Field
 
 DetectedLanguage = Literal["fr", "en", "mixed"]
 
+
 class NormalizedInput(BaseModel):
     message_id: str
     received_at: datetime
@@ -54,10 +55,12 @@ class NormalizedInput(BaseModel):
     raw_text: str
     cleaned_text: str
     language: DetectedLanguage
-    provider: str  # e.g. "passthrough", "groq", "gemini", "faster-whisper", "gemini-vision"
+    # Examples include "passthrough", "groq", "gemini", and "faster-whisper".
+    provider: str
     audio_duration_s: float | None = None
     confidence_hint: float | None = Field(default=None, ge=0.0, le=1.0)
     warnings: list[str] = Field(default_factory=list)
+
 
 class BatchInputResult(BaseModel):
     items: list[NormalizedInput]
@@ -121,8 +124,8 @@ GROQ_STT_MODEL=whisper-large-v3
 
 # Google AI Studio free tier (https://aistudio.google.com) - used for multimodal STT & image OCR
 GEMINI_API_KEY=
-GEMINI_STT_MODEL=gemini-2.5-flash
-GEMINI_VISION_MODEL=gemini-2.5-flash
+GEMINI_STT_MODEL=gemini-3.5-flash-lite
+GEMINI_VISION_MODEL=gemini-3.5-flash-lite
 
 # Local offline fallback (faster-whisper)
 LOCAL_WHISPER_MODEL=small
@@ -141,7 +144,7 @@ Implement strictly in this order. After **each step**, run `ruff check core/inpu
 
 ### Step 0 — Branch & Dependency Audit
 1. Confirm we are on a feature branch (e.g., `mohamed-amine/inputs-pipeline`), not `main`.
-2. Check existing `pyproject.toml` / `requirements.txt` to see what packages are already installed (`pydantic`, `httpx`, `groq`, `google-genai`, `faster-whisper`, `pytest`, `ruff`).
+2. Check existing `pyproject.toml` / `requirements*.txt` to see what packages are already installed (`pydantic`, `httpx`, `groq`, `google-genai`, `faster-whisper`, `pytest`, `ruff`).
 3. Do **not** make heavy packages (`faster-whisper`) crash imports if not yet installed: import optional provider SDKs lazily inside provider methods and raise `ProviderUnavailableError` cleanly if missing.
 
 ### Step 1 — Schemas, Config, Vocabulary Builder & Non-Destructive Cleanup
@@ -166,18 +169,19 @@ Implement strictly in this order. After **each step**, run `ruff check core/inpu
      - Lightweight deterministic heuristic combining French/English stopword & vocabulary markers + optional provider language tag.
      - Must return `"mixed"` when meaningful markers of **both** French and English appear in the same message (e.g., `"Salut, mets-moi 3 cases of mesclun and 2 kg de tomates"`).
      - Fall back to `provider_lang` (if `fr` or `en`), then `customer_hint`, then `"fr"` for ultra-short ambiguous inputs (`"ok"`, `"3 kg"`).
-5. **Unit tests:** `test_cleanup.py`, `test_vocabulary.py`.
+5. **Minimal ingestion:** Export `ingest_message` and `ingest_messages` for text and supplied transcripts. Preserve source IDs, corrections and chronological order. Apply hallucination filtering only to results from STT providers.
+6. **Unit tests:** `test_cleanup.py`, `test_vocabulary.py`, `test_pipeline.py`.
 
 ### Step 2 — Audio Utilities & Primary STT Provider (Groq `whisper-large-v3`)
 *Goal: Fast (<1s) free-tier transcription for WhatsApp `.ogg` voice notes and uploads.*
 
 1. **`audio_utils.py`**:
-   - Supported extensions: `.ogg`, `.opus`, `.m4a`, `.mp3`, `.wav`, `.webm`, `.flac`.
+   - Supported extensions: `.ogg`, `.opus`, `.m4a`, `.mp3`, `.wav`, `.webm`, `.flac`, and `.aac` (Gemini/local).
    - Map extensions to accurate MIME types (`audio/ogg`, `audio/mp4`, `audio/mpeg`, `audio/wav`, `audio/webm`, etc.).
-   - Validate file existence, non-zero byte size, and Groq's 25 MB limit. Raise clean typed exceptions or emit warnings if invalid/missing.
+   - Validate file existence and non-zero byte size. Enforce Groq's 25 MB limit in its adapter. Raise clean typed exceptions or emit warnings if invalid/missing.
    - Extract audio duration when lightweight (e.g., via Python `wave` for `.wav` or provider response metadata).
 2. **`providers/base.py`**:
-   - Define `STTProvider` Protocol (`name: str`, `is_available() -> bool`, `transcribe(audio_path: Path, prompt: str | None = None, customer_lang_hint: str | None = None) -> RawTranscription`).
+   - Define `STTProvider` Protocol (`name: str`, `is_available() -> bool`, `transcribe(audio: AudioFile, prompt: str | None = None, customer_lang_hint: str | None = None) -> RawTranscription`).
    - Define `ImageProvider` Protocol (`name: str`, `is_available() -> bool`, `extract_text(image_path: Path, glossary: str | None = None) -> RawTranscription`).
    - Define exceptions: `ProviderError`, `ProviderUnavailableError`, `ProviderRateLimitError`.
 3. **`providers/groq_stt.py`**:
@@ -204,7 +208,7 @@ Implement strictly in this order. After **each step**, run `ruff check core/inpu
    - Implement `ingest_message(message: InboundMessage, memory: Memory | None = None) -> NormalizedInput`:
      - **Case `type == "text"`:** Use `message.text or ""`, run cleanup + language detection, `provider="passthrough"`.
      - **Case `type == "audio"`:**
-       - If `message.text` is already non-empty and `message.media_path` is `None` (pre-transcribed fixture / call): use `message.text`, run cleanup, `provider="passthrough"`.
+       - If `message.text` already contains a transcript (even when the original media is retained): use `message.text`, run cleanup, `provider="passthrough"`.
        - Otherwise validate `media_path`, build domain prompt from `memory.catalog()` if available, and iterate through the configured provider chain (`groq -> gemini -> local` when `STT_PROVIDER=auto`).
        - Log provider failures cleanly and fall back to the next available provider.
        - If all providers fail or `media_path` is missing, do **not** crash `process()` with an unhandled exception: return empty `cleaned_text=""` with explicit warnings (`"stt_failed"`, `"missing_media_file"`, etc.) and `confidence_hint=0.0` so C2 can flag `low_confidence` / ask for clarification.
@@ -226,7 +230,7 @@ Implement strictly in this order. After **each step**, run `ruff check core/inpu
 *Goal: 100% offline safety net in case Wi-Fi drops or API quotas hit limits during demo.*
 
 1. **`providers/local_stt.py`**:
-   - Lazy-load `faster_whisper.WhisperModel` (cached as a singleton per `(model_size, device, compute_type)`) so importing the module or running mocked tests never downloads weights.
+   - Lazy-load `faster_whisper.WhisperModel` (cached as a singleton per `(model_size, device, compute_type)`) with a pre-cached model and tokenizer so local requests can run with the network off.
    - Enable **`vad_filter=True`** (Silero VAD) to cut kitchen background noise and prevent Whisper hallucinations on silence.
    - Pass `initial_prompt=build_whisper_prompt(...)` and leave `language=None` for automatic FR/EN detection.
    - Default to `model="small"`, `compute_type="int8"` (fast enough on CPU; user can set `LOCAL_WHISPER_MODEL=large-v3-turbo` via `.env` on GPU/Apple Silicon).
