@@ -1,0 +1,5 @@
+-r requirements.txt
+faster-whisper>=1.2,<2
+
+# faster-whisper 1.2 uses the metadata_errors argument removed by PyAV 19.
+av<19
