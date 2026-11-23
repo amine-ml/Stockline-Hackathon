@@ -1,0 +1,3 @@
+# Local database and downloaded voice notes / photos: never on GitHub
+*.db
+media/
