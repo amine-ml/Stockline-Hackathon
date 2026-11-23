@@ -1,0 +1,45 @@
+{
+  "id": "17_packaging_anomaly",
+  "title": "2 cartons of tomatoes = 20 kg, Le Petit Bistrot usually takes 3 kg",
+  "messages": [
+    {
+      "id": "m19",
+      "channel": "whatsapp",
+      "sender_phone": "+33611111111",
+      "customer_id": "C001",
+      "received_at": "2026-11-23T09:00:00",
+      "type": "text",
+      "text": "Pour jeudi, 2 cartons de tomates grappe s'il vous plaît",
+      "media_path": null
+    }
+  ],
+  "expected": {
+    "language": "fr",
+    "transcript": "Pour jeudi, 2 cartons de tomates grappe s'il vous plaît",
+    "intent": "new_order",
+    "reference": null,
+    "orders": [
+      {
+        "outlet": null,
+        "delivery_date": "2026-11-26",
+        "lines": [
+          {
+            "raw_text": "2 cartons de tomates grappe",
+            "sku": "TOM-GRA",
+            "quantity": 2.0,
+            "unit": "carton",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": [
+              "quantity_anomaly"
+            ]
+          }
+        ]
+      }
+    ],
+    "clarifications_needed": [],
+    "source_message_ids": [
+      "m19"
+    ]
+  }
+}

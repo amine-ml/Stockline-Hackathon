@@ -1,0 +1,48 @@
+{
+  "_case": "10_quote_modify",
+  "language": "fr",
+  "intent": "modify_order",
+  "reference_type": "open_quote",
+  "reference_value": "Q-1001",
+  "orders": [
+    {
+      "outlet": null,
+      "delivery_date": null,
+      "lines": [
+        {
+          "product_words": "saumon filet",
+          "sku_hint": "SAU-FIL",
+          "quantity": 10.0,
+          "unit": "kg",
+          "notes": null,
+          "raw_text": "10 kg saumon filet"
+        },
+        {
+          "product_words": "crevettes",
+          "sku_hint": "CREV-GRI",
+          "quantity": 3.0,
+          "unit": "kg",
+          "notes": null,
+          "raw_text": "3 kg de crevettes"
+        },
+        {
+          "product_words": "citrons jaunes",
+          "sku_hint": "CIT-JAU",
+          "quantity": 2.0,
+          "unit": "kg",
+          "notes": null,
+          "raw_text": "2 kg citrons jaunes"
+        },
+        {
+          "product_words": "citrons verts",
+          "sku_hint": "CIT-VER",
+          "quantity": 2.0,
+          "unit": "kg",
+          "notes": null,
+          "raw_text": "2 kg de citrons verts"
+        }
+      ]
+    }
+  ],
+  "clarifications_needed": []
+}

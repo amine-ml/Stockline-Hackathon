@@ -1,0 +1,32 @@
+{
+  "_case": "05_unknown_product",
+  "language": "fr",
+  "intent": "new_order",
+  "reference_type": null,
+  "reference_value": null,
+  "orders": [
+    {
+      "outlet": null,
+      "delivery_date": null,
+      "lines": [
+        {
+          "product_words": "truffes noires",
+          "sku_hint": null,
+          "quantity": 2.0,
+          "unit": "kg",
+          "notes": null,
+          "raw_text": "2 kg de truffes noires"
+        },
+        {
+          "product_words": "courgettes",
+          "sku_hint": "COU-VER",
+          "quantity": 3.0,
+          "unit": "kg",
+          "notes": null,
+          "raw_text": "3 kg de courgettes"
+        }
+      ]
+    }
+  ],
+  "clarifications_needed": []
+}

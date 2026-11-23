@@ -1,0 +1,54 @@
+{
+  "id": "08_out_of_stock",
+  "title": "Product out of stock",
+  "messages": [
+    {
+      "id": "m8",
+      "channel": "whatsapp",
+      "sender_phone": "+33622222222",
+      "customer_id": "C002",
+      "received_at": "2026-11-23T09:00:00",
+      "type": "text",
+      "text": "Oberkampf : 2 kg de thon rouge et 3 kg de cabillaud",
+      "media_path": null
+    }
+  ],
+  "expected": {
+    "language": "fr",
+    "transcript": "Oberkampf : 2 kg de thon rouge et 3 kg de cabillaud",
+    "intent": "new_order",
+    "reference": null,
+    "orders": [
+      {
+        "outlet": "Oberkampf",
+        "delivery_date": null,
+        "lines": [
+          {
+            "raw_text": "2 kg de thon rouge",
+            "sku": "THO-ROU",
+            "quantity": 2.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": [
+              "out_of_stock"
+            ]
+          },
+          {
+            "raw_text": "3 kg de cabillaud",
+            "sku": "CAB-DOS",
+            "quantity": 3.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          }
+        ]
+      }
+    ],
+    "clarifications_needed": [],
+    "source_message_ids": [
+      "m8"
+    ]
+  }
+}

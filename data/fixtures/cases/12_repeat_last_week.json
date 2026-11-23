@@ -1,0 +1,73 @@
+{
+  "id": "12_repeat_last_week",
+  "title": "Same as last week with one change",
+  "messages": [
+    {
+      "id": "m12",
+      "channel": "whatsapp",
+      "sender_phone": "+33611111111",
+      "customer_id": "C001",
+      "received_at": "2026-11-23T09:00:00",
+      "type": "text",
+      "text": "Comme la semaine dernière mais double les tomates",
+      "media_path": null
+    }
+  ],
+  "expected": {
+    "language": "fr",
+    "transcript": "Comme la semaine dernière mais double les tomates",
+    "intent": "repeat_order",
+    "reference": {
+      "type": "last_week",
+      "value": "O-C001-4"
+    },
+    "orders": [
+      {
+        "outlet": null,
+        "delivery_date": null,
+        "lines": [
+          {
+            "raw_text": "saumon filet",
+            "sku": "SAU-FIL",
+            "quantity": 5.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          },
+          {
+            "raw_text": "tomates grappe (doublées)",
+            "sku": "TOM-GRA",
+            "quantity": 6.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          },
+          {
+            "raw_text": "persil plat",
+            "sku": "PER-PLA",
+            "quantity": 2.0,
+            "unit": "botte",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          },
+          {
+            "raw_text": "citrons jaunes",
+            "sku": "CIT-JAU",
+            "quantity": 1.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          }
+        ]
+      }
+    ],
+    "clarifications_needed": [],
+    "source_message_ids": [
+      "m12"
+    ]
+  }
+}

@@ -1,0 +1,567 @@
+[
+  {
+    "id": "O-C001-1",
+    "customer_id": "C001",
+    "outlet": null,
+    "delivery_date": "2026-10-29",
+    "status": "confirmed",
+    "quote_version": 1,
+    "lines": [
+      {
+        "sku": "SAU-FIL",
+        "quantity": 5.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "TOM-GRA",
+        "quantity": 3.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "PER-PLA",
+        "quantity": 2.0,
+        "unit": "botte"
+      },
+      {
+        "sku": "CIT-JAU",
+        "quantity": 1.0,
+        "unit": "kg"
+      }
+    ]
+  },
+  {
+    "id": "O-C002B-1",
+    "customer_id": "C002",
+    "outlet": "Bastille",
+    "delivery_date": "2026-10-28",
+    "status": "confirmed",
+    "quote_version": 1,
+    "lines": [
+      {
+        "sku": "MOU-BOU",
+        "quantity": 4.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "CREV-GRI",
+        "quantity": 2.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "SAU-FIL",
+        "quantity": 3.0,
+        "unit": "kg"
+      }
+    ]
+  },
+  {
+    "id": "O-C002O-1",
+    "customer_id": "C002",
+    "outlet": "Oberkampf",
+    "delivery_date": "2026-10-28",
+    "status": "confirmed",
+    "quote_version": 1,
+    "lines": [
+      {
+        "sku": "BOE-ENT",
+        "quantity": 3.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "CAB-DOS",
+        "quantity": 3.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "POM-GRE",
+        "quantity": 10.0,
+        "unit": "kg"
+      }
+    ]
+  },
+  {
+    "id": "O-C003-1",
+    "customer_id": "C003",
+    "outlet": null,
+    "delivery_date": "2026-10-30",
+    "status": "confirmed",
+    "quote_version": 1,
+    "lines": [
+      {
+        "sku": "TOM-GRA",
+        "quantity": 4.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "CIT-JAU",
+        "quantity": 2.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "MOZ-BUF",
+        "quantity": 6.0,
+        "unit": "piece"
+      },
+      {
+        "sku": "BAS-BAS",
+        "quantity": 2.0,
+        "unit": "botte"
+      }
+    ]
+  },
+  {
+    "id": "O-C004-1",
+    "customer_id": "C004",
+    "outlet": null,
+    "delivery_date": "2026-10-27",
+    "status": "confirmed",
+    "quote_version": 1,
+    "lines": [
+      {
+        "sku": "SAU-FIL",
+        "quantity": 10.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "CREV-GRI",
+        "quantity": 4.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "CIT-JAU",
+        "quantity": 2.0,
+        "unit": "kg"
+      }
+    ]
+  },
+  {
+    "id": "O-C001-2",
+    "customer_id": "C001",
+    "outlet": null,
+    "delivery_date": "2026-11-05",
+    "status": "confirmed",
+    "quote_version": 1,
+    "lines": [
+      {
+        "sku": "SAU-FIL",
+        "quantity": 4.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "TOM-GRA",
+        "quantity": 3.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "PER-PLA",
+        "quantity": 2.0,
+        "unit": "botte"
+      },
+      {
+        "sku": "CIT-JAU",
+        "quantity": 1.0,
+        "unit": "kg"
+      }
+    ]
+  },
+  {
+    "id": "O-C002B-2",
+    "customer_id": "C002",
+    "outlet": "Bastille",
+    "delivery_date": "2026-11-04",
+    "status": "confirmed",
+    "quote_version": 1,
+    "lines": [
+      {
+        "sku": "MOU-BOU",
+        "quantity": 5.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "CREV-GRI",
+        "quantity": 2.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "SAU-FIL",
+        "quantity": 3.0,
+        "unit": "kg"
+      }
+    ]
+  },
+  {
+    "id": "O-C002O-2",
+    "customer_id": "C002",
+    "outlet": "Oberkampf",
+    "delivery_date": "2026-11-04",
+    "status": "confirmed",
+    "quote_version": 1,
+    "lines": [
+      {
+        "sku": "BOE-ENT",
+        "quantity": 3.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "CAB-DOS",
+        "quantity": 3.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "POM-GRE",
+        "quantity": 10.0,
+        "unit": "kg"
+      }
+    ]
+  },
+  {
+    "id": "O-C003-2",
+    "customer_id": "C003",
+    "outlet": null,
+    "delivery_date": "2026-11-06",
+    "status": "confirmed",
+    "quote_version": 1,
+    "lines": [
+      {
+        "sku": "TOM-GRA",
+        "quantity": 4.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "CIT-JAU",
+        "quantity": 2.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "MOZ-BUF",
+        "quantity": 6.0,
+        "unit": "piece"
+      },
+      {
+        "sku": "BAS-BAS",
+        "quantity": 2.0,
+        "unit": "botte"
+      }
+    ]
+  },
+  {
+    "id": "O-C004-2",
+    "customer_id": "C004",
+    "outlet": null,
+    "delivery_date": "2026-11-03",
+    "status": "confirmed",
+    "quote_version": 1,
+    "lines": [
+      {
+        "sku": "SAU-FIL",
+        "quantity": 10.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "CREV-GRI",
+        "quantity": 5.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "CIT-JAU",
+        "quantity": 2.0,
+        "unit": "kg"
+      }
+    ]
+  },
+  {
+    "id": "O-C001-3",
+    "customer_id": "C001",
+    "outlet": null,
+    "delivery_date": "2026-11-12",
+    "status": "confirmed",
+    "quote_version": 1,
+    "lines": [
+      {
+        "sku": "SAU-FIL",
+        "quantity": 6.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "TOM-GRA",
+        "quantity": 3.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "PER-PLA",
+        "quantity": 2.0,
+        "unit": "botte"
+      },
+      {
+        "sku": "CIT-JAU",
+        "quantity": 1.0,
+        "unit": "kg"
+      }
+    ]
+  },
+  {
+    "id": "O-C002B-3",
+    "customer_id": "C002",
+    "outlet": "Bastille",
+    "delivery_date": "2026-11-11",
+    "status": "confirmed",
+    "quote_version": 1,
+    "lines": [
+      {
+        "sku": "MOU-BOU",
+        "quantity": 4.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "CREV-GRI",
+        "quantity": 2.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "SAU-FIL",
+        "quantity": 3.0,
+        "unit": "kg"
+      }
+    ]
+  },
+  {
+    "id": "O-C002O-3",
+    "customer_id": "C002",
+    "outlet": "Oberkampf",
+    "delivery_date": "2026-11-11",
+    "status": "confirmed",
+    "quote_version": 1,
+    "lines": [
+      {
+        "sku": "BOE-ENT",
+        "quantity": 3.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "CAB-DOS",
+        "quantity": 3.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "POM-GRE",
+        "quantity": 10.0,
+        "unit": "kg"
+      }
+    ]
+  },
+  {
+    "id": "O-C003-3",
+    "customer_id": "C003",
+    "outlet": null,
+    "delivery_date": "2026-11-13",
+    "status": "confirmed",
+    "quote_version": 1,
+    "lines": [
+      {
+        "sku": "TOM-GRA",
+        "quantity": 4.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "CIT-JAU",
+        "quantity": 2.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "MOZ-BUF",
+        "quantity": 6.0,
+        "unit": "piece"
+      },
+      {
+        "sku": "BAS-BAS",
+        "quantity": 2.0,
+        "unit": "botte"
+      }
+    ]
+  },
+  {
+    "id": "O-C004-3",
+    "customer_id": "C004",
+    "outlet": null,
+    "delivery_date": "2026-11-10",
+    "status": "confirmed",
+    "quote_version": 1,
+    "lines": [
+      {
+        "sku": "SAU-FIL",
+        "quantity": 10.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "CREV-GRI",
+        "quantity": 5.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "CIT-JAU",
+        "quantity": 2.0,
+        "unit": "kg"
+      }
+    ]
+  },
+  {
+    "id": "O-C001-4",
+    "customer_id": "C001",
+    "outlet": null,
+    "delivery_date": "2026-11-19",
+    "status": "confirmed",
+    "quote_version": 1,
+    "lines": [
+      {
+        "sku": "SAU-FIL",
+        "quantity": 5.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "TOM-GRA",
+        "quantity": 3.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "PER-PLA",
+        "quantity": 2.0,
+        "unit": "botte"
+      },
+      {
+        "sku": "CIT-JAU",
+        "quantity": 1.0,
+        "unit": "kg"
+      }
+    ]
+  },
+  {
+    "id": "O-C002B-4",
+    "customer_id": "C002",
+    "outlet": "Bastille",
+    "delivery_date": "2026-11-18",
+    "status": "confirmed",
+    "quote_version": 1,
+    "lines": [
+      {
+        "sku": "MOU-BOU",
+        "quantity": 4.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "CREV-GRI",
+        "quantity": 2.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "SAU-FIL",
+        "quantity": 3.0,
+        "unit": "kg"
+      }
+    ]
+  },
+  {
+    "id": "O-C002O-4",
+    "customer_id": "C002",
+    "outlet": "Oberkampf",
+    "delivery_date": "2026-11-18",
+    "status": "confirmed",
+    "quote_version": 1,
+    "lines": [
+      {
+        "sku": "BOE-ENT",
+        "quantity": 3.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "CAB-DOS",
+        "quantity": 3.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "POM-GRE",
+        "quantity": 10.0,
+        "unit": "kg"
+      }
+    ]
+  },
+  {
+    "id": "O-C003-4",
+    "customer_id": "C003",
+    "outlet": null,
+    "delivery_date": "2026-11-20",
+    "status": "confirmed",
+    "quote_version": 1,
+    "lines": [
+      {
+        "sku": "TOM-GRA",
+        "quantity": 4.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "CIT-JAU",
+        "quantity": 2.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "MOZ-BUF",
+        "quantity": 6.0,
+        "unit": "piece"
+      },
+      {
+        "sku": "BAS-BAS",
+        "quantity": 2.0,
+        "unit": "botte"
+      }
+    ]
+  },
+  {
+    "id": "O-C004-4",
+    "customer_id": "C004",
+    "outlet": null,
+    "delivery_date": "2026-11-17",
+    "status": "confirmed",
+    "quote_version": 1,
+    "lines": [
+      {
+        "sku": "SAU-FIL",
+        "quantity": 10.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "CREV-GRI",
+        "quantity": 4.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "CIT-JAU",
+        "quantity": 2.0,
+        "unit": "kg"
+      }
+    ]
+  },
+  {
+    "id": "Q-1001",
+    "customer_id": "C004",
+    "outlet": null,
+    "delivery_date": "2026-11-24",
+    "status": "quote_sent",
+    "quote_version": 1,
+    "lines": [
+      {
+        "sku": "SAU-FIL",
+        "quantity": 10.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "CREV-GRI",
+        "quantity": 5.0,
+        "unit": "kg"
+      },
+      {
+        "sku": "CIT-JAU",
+        "quantity": 2.0,
+        "unit": "kg"
+      }
+    ]
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "_case": "12_repeat_last_week",
+  "language": "fr",
+  "intent": "repeat_order",
+  "reference_type": "last_week",
+  "reference_value": "O-C001-4",
+  "orders": [
+    {
+      "outlet": null,
+      "delivery_date": null,
+      "lines": [
+        {
+          "product_words": "saumon filet",
+          "sku_hint": "SAU-FIL",
+          "quantity": 5.0,
+          "unit": "kg",
+          "notes": null,
+          "raw_text": "saumon filet"
+        },
+        {
+          "product_words": "tomates grappe",
+          "sku_hint": "TOM-GRA",
+          "quantity": 6.0,
+          "unit": "kg",
+          "notes": null,
+          "raw_text": "tomates grappe (doublées)"
+        },
+        {
+          "product_words": "persil plat",
+          "sku_hint": "PER-PLA",
+          "quantity": 2.0,
+          "unit": "botte",
+          "notes": null,
+          "raw_text": "persil plat"
+        },
+        {
+          "product_words": "citrons jaunes",
+          "sku_hint": "CIT-JAU",
+          "quantity": 1.0,
+          "unit": "kg",
+          "notes": null,
+          "raw_text": "citrons jaunes"
+        }
+      ]
+    }
+  ],
+  "clarifications_needed": []
+}

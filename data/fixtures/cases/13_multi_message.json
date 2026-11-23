@@ -1,0 +1,74 @@
+{
+  "id": "13_multi_message",
+  "title": "Three messages in a row with corrections",
+  "messages": [
+    {
+      "id": "m13",
+      "channel": "whatsapp",
+      "sender_phone": "+33611111111",
+      "customer_id": "C001",
+      "received_at": "2026-11-23T09:00:00",
+      "type": "text",
+      "text": "Salut, 4 kg de saumon pour jeudi",
+      "media_path": null
+    },
+    {
+      "id": "m14",
+      "channel": "whatsapp",
+      "sender_phone": "+33611111111",
+      "customer_id": "C001",
+      "received_at": "2026-11-23T09:01:00",
+      "type": "text",
+      "text": "et 3 kg de poireaux... non, 3 bottes de poireaux",
+      "media_path": null
+    },
+    {
+      "id": "m15",
+      "channel": "whatsapp",
+      "sender_phone": "+33611111111",
+      "customer_id": "C001",
+      "received_at": "2026-11-23T09:03:00",
+      "type": "text",
+      "text": "ah et annule le saumon, mets plutôt 4 kg de cabillaud",
+      "media_path": null
+    }
+  ],
+  "expected": {
+    "language": "fr",
+    "transcript": "Salut, 4 kg de saumon pour jeudi et 3 kg de poireaux... non, 3 bottes de poireaux ah et annule le saumon, mets plutôt 4 kg de cabillaud",
+    "intent": "new_order",
+    "reference": null,
+    "orders": [
+      {
+        "outlet": null,
+        "delivery_date": "2026-11-26",
+        "lines": [
+          {
+            "raw_text": "3 bottes de poireaux",
+            "sku": "POI-LEG",
+            "quantity": 3.0,
+            "unit": "botte",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          },
+          {
+            "raw_text": "4 kg de cabillaud",
+            "sku": "CAB-DOS",
+            "quantity": 4.0,
+            "unit": "kg",
+            "notes": null,
+            "confidence": 1.0,
+            "flags": []
+          }
+        ]
+      }
+    ],
+    "clarifications_needed": [],
+    "source_message_ids": [
+      "m13",
+      "m14",
+      "m15"
+    ]
+  }
+}
