@@ -83,6 +83,10 @@ pair, announced in the team chat. Never change it silently, never change it insi
    - No answer after a set delay → `no_reply`: remind the customer, or the wholesaler decides.
 4. `confirmed` orders feed preparation, forecasting and purchasing; `exported` once sent to an ERP.
 
+At every step the customer is kept informed by automatic messages that don't commit the wholesaler
+(acknowledgement, "en cours de vérification", "petit souci technique", clarification question): see the
+rule on customer messages in section 6.
+
 Confirmation is a simple reply or button, no signature. Store the customer's reply and its time as proof.
 WhatsApp allows free-form messages only within 24 h of the customer's last message; later reminders need
 a pre-approved template.
@@ -137,9 +141,18 @@ When asked to "sync", the assistant runs these steps in order, in short lines:
 - Python 3.11+, type hints, pydantic models from `contracts/`, `ruff` formatting.
 - TypeScript strict, `prettier`. Generate API types from the FastAPI OpenAPI schema, don't retype them.
 - Keep things simple and runnable locally. Each module has a short `README.md` with how to run and test it.
-- Nothing reaches a customer or a supplier without an approval. The only automatic send is a quote for a
-  clean order (section 3), and the wholesaler can switch that off. Orders are placed only after the
-  customer confirms; supplier orders only after the wholesaler approves.
+- **Messages to customers: inform freely, commit only with a human.** Keep the customer informed at every
+  step. Validated by the team lead on 23/11.
+  - **Sent automatically** (they don't commit the wholesaler to anything): acknowledgements ("bien reçu,
+    en cours de traitement"), status updates ("en cours de vérification", "petit souci technique, nous
+    revenons vers vous"), clarification questions ("5 kg ou 5 pièces ?"), and confirming what the customer
+    just decided ("commande confirmée", "commande annulée").
+  - **The one exception that commits but is automatic:** the quote of a **clean** order (section 3). The
+    order is still placed only after the customer says yes. The wholesaler can switch auto-quotes off.
+  - **Needs the wholesaler's approval** (they commit him): any price outside a clean quote, a discount, a
+    substitution or alternative product, availability or delivery promises ("oui on livre dimanche"), the
+    quote of an order under review.
+  - **Suppliers:** nothing is sent without the wholesaler's approval.
 
 ## 7. Tools and costs
 
