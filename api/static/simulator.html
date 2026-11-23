@@ -99,6 +99,13 @@ function escapeHtml(s) {
   return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 }
 
+// Same formatting marks as WhatsApp: *bold*, _italic_, ~strike~
+function whatsappFormat(s) {
+  return s.replace(/\*([^*\n]+)\*/g, "<b>$1</b>")
+          .replace(/(^|\s)_([^_\n]+)_(?=\s|$)/g, "$1<i>$2</i>")
+          .replace(/~([^~\n]+)~/g, "<s>$1</s>");
+}
+
 function render(messages) {
   const key = JSON.stringify(messages.map((m) => [m.id, m.text]));
   if (key === lastRender) return;
@@ -113,7 +120,7 @@ function render(messages) {
     let body = "";
     if (m.media_url && m.type === "audio") body += `<audio controls src="${m.media_url}"></audio>`;
     if (m.media_url && m.type === "image") body += `<img src="${m.media_url}" alt="photo">`;
-    if (m.text) body += `<div>${escapeHtml(m.text)}</div>`;
+    if (m.text) body += `<div>${whatsappFormat(escapeHtml(m.text))}</div>`;
     return `<div class="msg ${m.direction}">${body}<div class="time">${time}</div></div>`;
   }).join("");
   chat.scrollTop = chat.scrollHeight;

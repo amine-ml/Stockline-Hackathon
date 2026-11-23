@@ -16,6 +16,7 @@ from sqlmodel import select
 
 import config
 import db
+import pipeline
 import seed
 import service
 from whatsapp import MetaClient, SimulatorClient, WhatsAppClient, build_meta_payload, signature_is_valid
@@ -75,7 +76,22 @@ def whatsapp_verify(
 
 def _ingest_in_background(payload: dict) -> None:
     with db.get_session() as session:
-        service.ingest_webhook(payload, session, client(), config.MEDIA_DIR)
+        saved = service.ingest_webhook(payload, session, client(), config.MEDIA_DIR)
+        _handle(session, saved)
+
+
+def _handle_ids_in_background(message_ids: list[str]) -> None:
+    with db.get_session() as session:
+        rows = [r for r in (session.get(db.MessageRow, i) for i in message_ids) if r is not None]
+        _handle(session, rows)
+
+
+def _handle(session, rows: list[db.MessageRow]) -> None:
+    """Core understands the messages, then orders / quotes are created. Never crashes the server."""
+    try:
+        pipeline.handle_messages(session, client(), rows)
+    except Exception as e:
+        print(f"  ! could not build an order: {type(e).__name__}: {e}", flush=True)
 
 
 @app.post("/whatsapp")
@@ -150,6 +166,81 @@ def list_orders(status: str | None = None, customer_id: str | None = None) -> li
         return result
 
 
+def _order_out(session, o: db.OrderRow) -> dict:
+    session.refresh(o)  # values are reloaded after a commit
+    return {**o.model_dump(), "lines": [l.model_dump() for l in pipeline.order_lines(session, o.id)]}
+
+
+@app.get("/api/orders/{order_id}")
+def get_order(order_id: str) -> dict:
+    with db.get_session() as session:
+        o = session.get(db.OrderRow, order_id)
+        if not o:
+            raise HTTPException(status_code=404, detail="order not found")
+        return _order_out(session, o)
+
+
+class LineIn(BaseModel):
+    sku: str | None
+    quantity: float | None
+    unit: str | None
+    raw_text: str = ""
+    notes: str | None = None
+
+
+@app.put("/api/orders/{order_id}/lines")
+def edit_order_lines(order_id: str, lines: list[LineIn]) -> dict:
+    """The wholesaler corrects the lines of an order under review (flags are cleared: a human checked)."""
+    from contracts.models import OrderLine
+
+    with db.get_session() as session:
+        o = session.get(db.OrderRow, order_id)
+        if not o:
+            raise HTTPException(status_code=404, detail="order not found")
+        if o.status not in ("needs_review", "draft"):
+            raise HTTPException(status_code=409, detail=f"order is {o.status}, only orders under review can be edited")
+        pipeline._replace_lines(
+            session, o,
+            [OrderLine(raw_text=l.raw_text or (l.sku or ""), sku=l.sku, quantity=l.quantity, unit=l.unit,
+                       notes=l.notes, confidence=1.0, flags=[]) for l in lines],
+        )
+        customer = session.get(db.CustomerRow, o.customer_id)
+        o.review_reasons = pipeline.review_reasons(session, o, customer)
+        session.add(o)
+        session.commit()
+        return _order_out(session, o)
+
+
+@app.post("/api/orders/{order_id}/approve")
+def approve_order(order_id: str) -> dict:
+    """The wholesaler approves an order under review: the quote is sent to the customer."""
+    with db.get_session() as session:
+        o = session.get(db.OrderRow, order_id)
+        if not o:
+            raise HTTPException(status_code=404, detail="order not found")
+        if o.status not in ("needs_review", "draft"):
+            raise HTTPException(status_code=409, detail=f"order is {o.status}")
+        customer = session.get(db.CustomerRow, o.customer_id)
+        # Flags are a warning the wholesaler has now seen; what still blocks is a quote we can't write.
+        blocking = [r for r in pipeline.review_reasons(session, o, customer)
+                    if "can't be priced" in r or "no product lines" in r]
+        if blocking or pipeline.order_phone(session, o) is None:
+            raise HTTPException(status_code=409, detail={"cannot_send_quote": blocking or ["no phone number"]})
+        pipeline.send_quote(session, client(), o, customer)
+        return _order_out(session, o)
+
+
+@app.post("/api/orders/{order_id}/reject")
+def reject_order(order_id: str) -> dict:
+    """The wholesaler refuses an order. Nothing is sent to the customer."""
+    with db.get_session() as session:
+        o = session.get(db.OrderRow, order_id)
+        if not o:
+            raise HTTPException(status_code=404, detail="order not found")
+        pipeline._set_status(session, o, "rejected")
+        return _order_out(session, o)
+
+
 @app.get("/media/{message_id}")
 def get_media(message_id: str) -> FileResponse:
     """The voice note or photo of a message, for playback in the UI."""
@@ -180,11 +271,12 @@ def _require_simulator() -> SimulatorClient:
 @app.get("/simulator")
 def simulator_page() -> FileResponse:
     _require_simulator()
-    return FileResponse(STATIC_DIR / "simulator.html", media_type="text/html")
+    return FileResponse(STATIC_DIR / "simulator.html", media_type="text/html", headers={"Cache-Control": "no-store"})
 
 
 @app.post("/simulator/send")
 async def simulator_send(
+    background: BackgroundTasks,
     phone: str = Form(...),
     profile_name: str = Form(""),
     text: str = Form(""),
@@ -202,7 +294,9 @@ async def simulator_send(
     payload = build_meta_payload(phone, profile_name, text=text or None, media_id=media_id, media_mime=media_mime)
     with db.get_session() as session:
         saved = service.ingest_webhook(payload, session, sim, config.MEDIA_DIR)
-        return _message_out(saved[0])
+        out = _message_out(saved[0])
+    background.add_task(_handle_ids_in_background, [m["id"] for m in [out]])  # Core + quote, after replying
+    return out
 
 
 @app.get("/simulator/conversation")

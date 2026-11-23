@@ -41,7 +41,7 @@ def test_webhook_verification(client):
 def test_meta_text_webhook_is_stored_and_linked_to_customer(client):
     payload = build_meta_payload(BISTROT, "Chef", text="5 kg de tomates pour demain", message_id="wamid.T1")
     assert client.post("/whatsapp", json=payload).status_code == 200
-    msgs = client.get("/api/messages", params={"phone": BISTROT}).json()
+    msgs = [m for m in client.get("/api/messages", params={"phone": BISTROT}).json() if m["direction"] == "in"]
     assert len(msgs) == 1
     m = msgs[0]
     assert (m["id"], m["direction"], m["type"], m["customer_id"]) == ("wamid.T1", "in", "text", "C001")
@@ -52,7 +52,8 @@ def test_same_webhook_twice_is_stored_once(client):
     payload = build_meta_payload(BISTROT, "Chef", text="hello", message_id="wamid.DUP")
     client.post("/whatsapp", json=payload)
     client.post("/whatsapp", json=payload)  # Meta retries
-    assert len(client.get("/api/messages", params={"phone": BISTROT}).json()) == 1
+    incoming = [m for m in client.get("/api/messages", params={"phone": BISTROT}).json() if m["direction"] == "in"]
+    assert len(incoming) == 1
 
 
 def test_status_webhook_is_ignored(client):
@@ -82,7 +83,7 @@ def test_simulator_voice_note_is_downloaded_and_playable(client):
 
 
 def test_reply_appears_in_simulator_conversation(client):
-    client.post("/simulator/send", data={"phone": BISTROT, "text": "2 cagettes de tomates"})
+    client.post("/simulator/send", data={"phone": BISTROT, "text": "bonjour, vous livrez demain ?"})
     r = client.post("/messages/send", json={"to": BISTROT, "text": "Quote: 12 kg tomatoes, 30.00 EUR. Reply OUI to confirm."})
     assert r.status_code == 200
     conv = client.get("/simulator/conversation", params={"phone": BISTROT}).json()

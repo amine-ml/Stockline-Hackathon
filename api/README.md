@@ -22,7 +22,10 @@ On first start the SQLite database `api/app.db` is created and filled from `data
 | --- | --- |
 | http://localhost:8000/simulator | **Fake WhatsApp phone**: play a customer, send text or voice notes, see replies |
 | http://localhost:8000/docs | Every endpoint, testable in the browser |
-| `GET /api/customers`, `/api/products`, `/api/orders`, `/api/messages` | Read endpoints for the web UI (P2) |
+| `GET /api/customers`, `/api/products`, `/api/orders`, `/api/orders/{id}`, `/api/messages` | Read endpoints for the web UI (P2) |
+| `PUT /api/orders/{id}/lines` | Wholesaler corrects the lines of an order under review |
+| `POST /api/orders/{id}/approve` | Wholesaler approves an order under review → quote sent to the customer |
+| `POST /api/orders/{id}/reject` | Wholesaler refuses an order (nothing sent) |
 | `GET /media/{message_id}` | Voice note / photo of a message |
 | `POST /messages/send` | Send a text to a customer (test of the future quote sending) |
 | `GET/POST /whatsapp` | Webhook in **Meta's format** (verification + incoming messages) |
@@ -38,6 +41,17 @@ On first start the SQLite database `api/app.db` is created and filled from `data
 Real life: the wholesaler's verified WhatsApp Business number is connected to our Meta app; customers
 write to that number; Meta forwards each message to `/whatsapp`.
 
+## What happens to a customer message
+
+1. Stored in `messages` (voice notes saved in `api/media/in/`).
+2. The Core's `process()` reads it (needs `GEMINI_API_KEY` in `.env`; voice notes wait for C1's
+   speech-to-text).
+3. Order lifecycle (AGENTS.md section 3), in `pipeline.py`:
+   - clean new order → quote sent (`quote_sent`); any flag / unknown customer / unpriceable line →
+     `needs_review` with `review_reasons`, nothing sent;
+   - "oui" → `confirmed` + acknowledgement; correction → quote v2; "annule" → `rejected`;
+   - question or not understood → no order, the message waits for the wholesaler.
+
 ## Tests
 
 ```powershell
@@ -52,6 +66,8 @@ cd api
 | `main.py` | Endpoints |
 | `whatsapp.py` | Meta webhook format, `MetaClient` (real) and `SimulatorClient` (fake) |
 | `service.py` | Pipeline steps: store incoming messages + download media, send replies |
+| `pipeline.py` | Calls the Core, creates / updates orders, decides quote vs review |
+| `quote.py` | Prices lines (with unit conversions) and writes the quote text (P2 can restyle it) |
 | `db.py` | Database tables (follow `contracts/models.py`) |
 | `db_memory.py` | `Memory` from the contract, on the database (what the Core's `process()` reads) |
 | `seed.py` | Starting data |

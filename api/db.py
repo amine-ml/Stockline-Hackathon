@@ -77,6 +77,7 @@ class OrderRow(SQLModel, table=True):
     quote_version: int = 1
     confidence: float | None = None
     source_message_ids: list[str] = Field(default_factory=list, sa_column=Column(JSON))
+    review_reasons: list[str] = Field(default_factory=list, sa_column=Column(JSON))  # why it needs a human
     created_at: datetime = Field(default_factory=utcnow)
     updated_at: datetime = Field(default_factory=utcnow)
 
@@ -103,7 +104,22 @@ def init_engine(url: str):
     connect_args = {"check_same_thread": False} if url.startswith("sqlite") else {}
     _engine = create_engine(url, connect_args=connect_args)
     SQLModel.metadata.create_all(_engine)
+    _add_missing_columns(_engine)
     return _engine
+
+
+def _add_missing_columns(engine) -> None:
+    """Tiny migration: a database created by an older version gets the new (nullable) columns."""
+    from sqlalchemy import inspect, text
+
+    inspector = inspect(engine)
+    with engine.begin() as conn:
+        for table in SQLModel.metadata.sorted_tables:
+            existing = {c["name"] for c in inspector.get_columns(table.name)}
+            for column in table.columns:
+                if column.name not in existing:
+                    col_type = column.type.compile(dialect=engine.dialect)
+                    conn.execute(text(f'ALTER TABLE "{table.name}" ADD COLUMN "{column.name}" {col_type}'))
 
 
 def get_session() -> Session:
