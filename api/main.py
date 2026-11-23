@@ -150,6 +150,22 @@ def list_messages(phone: str | None = None, limit: int = 200) -> list[dict]:
         return [_message_out(r) for r in rows]
 
 
+@app.get("/api/alerts")
+def list_alerts() -> dict:
+    """What needs the wholesaler now: messages the AI could not read, and orders to review."""
+    with db.get_session() as session:
+        failed = session.exec(
+            select(db.MessageRow).where(db.MessageRow.processing_status == "failed").order_by(db.MessageRow.received_at.desc())
+        ).all()
+        retrying = session.exec(select(db.MessageRow).where(db.MessageRow.processing_status == "retrying")).all()
+        review = session.exec(select(db.OrderRow).where(db.OrderRow.status == "needs_review")).all()
+        return {
+            "unprocessed_messages": [_message_out(m) for m in failed],
+            "messages_being_retried": [_message_out(m) for m in retrying],
+            "orders_to_review": [_order_out(session, o) for o in review],
+        }
+
+
 @app.get("/api/orders")
 def list_orders(status: str | None = None, customer_id: str | None = None) -> list[dict]:
     with db.get_session() as session:

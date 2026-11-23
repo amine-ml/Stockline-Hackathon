@@ -23,6 +23,7 @@ On first start the SQLite database `api/app.db` is created and filled from `data
 | http://localhost:8000/simulator | **Fake WhatsApp phone**: play a customer, send text or voice notes, see replies |
 | http://localhost:8000/docs | Every endpoint, testable in the browser |
 | `GET /api/customers`, `/api/products`, `/api/orders`, `/api/orders/{id}`, `/api/messages` | Read endpoints for the web UI (P2) |
+| `GET /api/alerts` | What needs the wholesaler: unprocessed messages (with reason), messages being retried, orders to review |
 | `PUT /api/orders/{id}/lines` | Wholesaler corrects the lines of an order under review |
 | `POST /api/orders/{id}/approve` | Wholesaler approves an order under review → quote sent to the customer |
 | `POST /api/orders/{id}/reject` | Wholesaler refuses an order (nothing sent) |
@@ -51,6 +52,17 @@ write to that number; Meta forwards each message to `/whatsapp`.
      `needs_review` with `review_reasons`, nothing sent;
    - "oui" → `confirmed` + acknowledgement; correction → quote v2; "annule" → `rejected`;
    - question or not understood → no order, the message waits for the wholesaler.
+4. If the AI can't answer (Gemini overloaded, quota, network): the customer gets "Bien reçu, petit souci
+   technique…" at once; 3 retries 30 s apart (the last one on Groq if `GROQ_API_KEY` is set); then the
+   message is `failed`, listed in `GET /api/alerts` with the reason, and the customer is told a person
+   will handle it. Models tried in order: `LLM_MODEL` in `.env`.
+
+Try any message through the whole chain with the real Core (fresh temporary database each run):
+
+```powershell
+.\.venv\Scripts\python try_message.py "5 kg de saumon pour jeudi" "oui"
+.\.venv\Scripts\python try_message.py --phone +33622222222 "pour Bastille 3 kg de moules"
+```
 
 ## Tests
 

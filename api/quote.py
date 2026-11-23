@@ -25,7 +25,7 @@ class PricedLine:
     total: float
 
 
-def price_line(line: OrderLineRow, product: ProductRow | None) -> PricedLine | None:
+def price_line(line: OrderLineRow, product: ProductRow | None, english: bool = False) -> PricedLine | None:
     """None when the line can't be priced (unknown product, no price, unit we can't convert)."""
     if product is None or product.price is None or line.quantity is None or not line.unit:
         return None
@@ -38,7 +38,7 @@ def price_line(line: OrderLineRow, product: ProductRow | None) -> PricedLine | N
     else:
         return None
     return PricedLine(
-        name=product.name_fr,
+        name=product.name_en if english else product.name_fr,
         quantity=line.quantity,
         unit=line.unit,
         selling_quantity=selling_qty,

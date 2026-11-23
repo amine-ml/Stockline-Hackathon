@@ -44,6 +44,8 @@ def ingest_webhook(payload: dict, session: Session, client: WhatsAppClient, medi
             text=msg.text,
             media_path=media_path,
             media_mime=media_mime,
+            processing_status="pending",
+            attempts=0,
         )
         session.add(row)
         saved.append(row)
@@ -71,7 +73,7 @@ def send_text(session: Session, client: WhatsAppClient, to_phone: str, text: str
     session.add(row)
     session.commit()
     session.refresh(row)
-    print(f"-> text  to   {to_phone}: {text}", flush=True)
+    print(f"-> text  to   {to_phone}: {text.splitlines()[0] if text else ''}", flush=True)
     return row
 
 

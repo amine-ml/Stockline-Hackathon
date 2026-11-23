@@ -9,7 +9,10 @@ Follows the order lifecycle of AGENTS.md section 3:
 - question / not understood  -> no order, the message waits for a human
 """
 
+import os
+import threading
 import uuid
+from contextlib import contextmanager
 from datetime import datetime, timezone
 
 from sqlmodel import Session, select
@@ -28,7 +31,49 @@ def _core_process(messages, memory):
     return process(messages, memory)
 
 
+def _core_error() -> str | None:
+    """Why the Core's last call to the AI failed, or None. The Core documents `llm.LAST_CALL` for this."""
+    from core.extraction import llm
+
+    return llm.LAST_CALL.get("error")
+
+
 PROCESS = _core_process  # tests replace this with a fake
+CORE_ERROR = _core_error  # tests replace this too
+
+# If the AI can't answer (e.g. Gemini overloaded): retry 3 times, 30 s apart, then alert the wholesaler.
+RETRY_DELAY_SECONDS = 30
+MAX_RETRIES = 3
+
+
+def _schedule(delay: float, fn) -> None:
+    timer = threading.Timer(delay, fn)
+    timer.daemon = True
+    timer.start()
+
+
+SCHEDULE = _schedule  # tests run retries immediately
+
+ACK_DELAY_FR = ("Bien reçu ✅ Petit souci technique de notre côté : votre message est en cours de traitement, "
+                "nous revenons vers vous très vite.")
+ACK_DELAY_EN = "Received ✅ We have a small technical issue: your message is being processed, we'll get back to you very soon."
+FAILED_FR = ("Désolé, nous rencontrons un problème technique. Un membre de l'équipe va traiter votre message "
+             "manuellement et revient vers vous rapidement.")
+FAILED_EN = "Sorry, we're having a technical issue. A team member will handle your message manually and get back to you shortly."
+
+
+def explain_ai_error(error: str) -> str:
+    """Plain-words reason shown to the wholesaler."""
+    e = error.lower()
+    if "503" in e or "504" in e or "overloaded" in e:
+        return "Gemini is overloaded (Google's servers are busy)"
+    if "429" in e or "quota" in e:
+        return "Gemini quota used up for now"
+    if "api key" in e or "api_key" in e or "401" in e or "403" in e:
+        return "Gemini API key missing or invalid"
+    if "timeout" in e or "network" in e or "connection" in e:
+        return "network problem reaching Gemini"
+    return f"AI error: {error[:150]}"
 
 
 def now() -> datetime:
@@ -53,22 +98,91 @@ def order_lines(session: Session, order_id: str) -> list[OrderLineRow]:
 # ---------- entry point ----------
 
 
+@contextmanager
+def _ai_provider_for(attempt: int):
+    """Last retry: switch to Groq (another free AI) if a GROQ_API_KEY is set. Restores settings after."""
+    use_groq = attempt > MAX_RETRIES and os.getenv("GROQ_API_KEY")
+    if not use_groq:
+        yield "gemini"
+        return
+    saved = {k: os.environ.get(k) for k in ("LLM_PROVIDER", "LLM_MODEL")}
+    os.environ["LLM_PROVIDER"] = "groq"
+    os.environ.pop("LLM_MODEL", None)
+    try:
+        yield "groq"
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
 def handle_messages(session: Session, client: WhatsAppClient, rows: list[MessageRow]) -> list[OrderRow]:
     touched: list[OrderRow] = []
     for row in rows:
         text = row.transcript or row.text
         if not text:
             if row.type == "audio":
+                row.processing_status = "waiting_stt"
+                session.add(row)
+                session.commit()
                 print("  … voice note stored; waiting for speech-to-text (C1) before building an order", flush=True)
             continue
+        row.attempts = (row.attempts or 0) + 1
         message = service.to_inbound_message(row)
         message.text = text
-        result = PROCESS([message], DbMemory(session))
+        with _ai_provider_for(row.attempts) as provider:
+            result = PROCESS([message], DbMemory(session))
+            error = CORE_ERROR()
+        if error:
+            _on_ai_failure(session, client, row, error, provider)
+            continue
+        row.processing_status = "done"
+        row.processing_error = None
         row.language = row.language or result.language
         session.add(row)
         session.commit()
         touched += apply_result(session, client, row, result)
     return touched
+
+
+def _on_ai_failure(session: Session, client: WhatsAppClient, row: MessageRow, error: str, provider: str) -> None:
+    customer = session.get(CustomerRow, row.customer_id) if row.customer_id else None
+    english = customer is not None and customer.language == "en"
+    row.processing_error = f"{explain_ai_error(error)} ({provider}, attempt {row.attempts})"
+    print(f"  ! AI could not read message {row.id}: {row.processing_error}", flush=True)
+
+    if row.attempts == 1:  # keep the customer informed from the first problem
+        service.send_text(session, client, row.phone, ACK_DELAY_EN if english else ACK_DELAY_FR)
+
+    if row.attempts <= MAX_RETRIES:
+        row.processing_status = "retrying"
+        session.add(row)
+        session.commit()
+        message_id = row.id
+        print(f"  … retry {row.attempts}/{MAX_RETRIES} in {RETRY_DELAY_SECONDS}s", flush=True)
+        SCHEDULE(RETRY_DELAY_SECONDS, lambda: retry_message(message_id, client))
+        return
+
+    row.processing_status = "failed"  # shown to the wholesaler as "not processed", with the reason
+    session.add(row)
+    session.commit()
+    print(f"  !! message {row.id} NOT PROCESSED after {row.attempts} attempts: {row.processing_error}", flush=True)
+    service.send_text(session, client, row.phone, FAILED_EN if english else FAILED_FR)
+
+
+def retry_message(message_id: str, client: WhatsAppClient) -> None:
+    import db
+
+    with db.get_session() as session:
+        row = session.get(MessageRow, message_id)
+        if row is None or row.processing_status != "retrying":
+            return
+        try:
+            handle_messages(session, client, [row])
+        except Exception as e:  # a retry must never crash the server
+            print(f"  ! retry of {message_id} crashed: {type(e).__name__}: {e}", flush=True)
 
 
 def apply_result(session: Session, client: WhatsAppClient, row: MessageRow, result: ExtractionResult) -> list[OrderRow]:
@@ -161,7 +275,8 @@ def decide_and_send(session: Session, client: WhatsAppClient, order: OrderRow, c
 
 def send_quote(session: Session, client: WhatsAppClient, order: OrderRow, customer: CustomerRow | None) -> MessageRow:
     lines = order_lines(session, order.id)
-    priced = [q.price_line(l, session.get(ProductRow, l.sku) if l.sku else None) for l in lines]
+    english = customer is not None and customer.language == "en"
+    priced = [q.price_line(l, session.get(ProductRow, l.sku) if l.sku else None, english) for l in lines]
     text = q.format_quote(order, customer, [p for p in priced if p is not None])
     order.status = "quote_sent"
     order.review_reasons = []

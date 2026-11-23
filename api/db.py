@@ -65,6 +65,10 @@ class MessageRow(SQLModel, table=True):
     media_mime: str | None = None
     transcript: str | None = None  # filled once the Core has transcribed the audio
     language: str | None = None
+    # Incoming messages only: pending | done | retrying | failed | waiting_stt
+    processing_status: str | None = Field(default=None, index=True)
+    processing_error: str | None = None  # why the Core could not read it (shown to the wholesaler)
+    attempts: int | None = None
 
 
 class OrderRow(SQLModel, table=True):

@@ -54,6 +54,8 @@ def client(tmp_path, monkeypatch):
     import pipeline
 
     monkeypatch.setattr(pipeline, "PROCESS", fake_process)
+    monkeypatch.setattr(pipeline, "CORE_ERROR", lambda: None)
+    monkeypatch.setattr(pipeline, "SCHEDULE", lambda delay, fn: fn())  # retries run at once in tests
     os.environ["WHATSAPP_MODE"] = "simulator"
     import config
 
